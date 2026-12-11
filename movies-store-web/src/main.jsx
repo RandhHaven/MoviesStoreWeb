@@ -1,11 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { Login } from './components/login/Login'
-import { Register } from './components/register/Register'
+import { AuthProvider } from './context/AuthProvider'
+import { AppRouter } from './router/AppRouter'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Login />
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
   </React.StrictMode>
 )

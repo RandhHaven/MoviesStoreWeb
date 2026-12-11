@@ -1,72 +1,66 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import './UsersList.css';
-import UsersService from '../../services/UsersService';
+import { useUsers } from '../../hooks/useUsers';
 
 const UsersList = () => {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const data = await UsersService.getUsers();
-        setUsers(data);
-      } catch (err) {
-        setError('Failed to fetch users. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUsers();
-  }, []);
+  const { users, loading, error, reload } = useUsers();
 
   if (loading) {
-    return <div className="users-list-container">Loading...</div>;
+    return <div className="users-list-container users-list-message">Cargando usuarios...</div>;
   }
 
   if (error) {
-    return <div className="users-list-container">{error}</div>;
+    return (
+      <div className="users-list-container users-list-message" role="alert">
+        <p>No se pudieron cargar los usuarios. Inténtalo de nuevo más tarde.</p>
+        <button type="button" className="users-list-retry" onClick={() => reload().catch(() => {})}>
+          Reintentar
+        </button>
+      </div>
+    );
   }
 
   return (
     <div className="users-list-container">
-      <h1 className="users-list-title">List of Users</h1>
-      <table className="users-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Enabled</th>
-            <th>Administrator</th>
-            <th>Superuser</th>
-            <th>Blocked</th>
-            <th>Role ID</th>
-            <th>Last Activity</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
-            <tr key={user.id}>
-              <td>{user.id}</td>
-              <td>{user.firstName}</td>
-              <td>{user.lastName}</td>
-              <td>{user.userName}</td>
-              <td>{user.email}</td>
-              <td>{user.enabled ? 'Yes' : 'No'}</td>
-              <td>{user.administrator ? 'Yes' : 'No'}</td>
-              <td>{user.superuser ? 'Yes' : 'No'}</td>
-              <td>{user.blocked ? 'Yes' : 'No'}</td>
-              <td>{user.roleId}</td>
-              <td>{user.lastActivity}</td>
+      <h1 className="users-list-title">Usuarios</h1>
+      {users.length === 0 ? (
+        <p className="users-list-message">No hay usuarios registrados.</p>
+      ) : (
+        <table className="users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Habilitado</th>
+              <th>Administrador</th>
+              <th>Superusuario</th>
+              <th>Bloqueado</th>
+              <th>Rol</th>
+              <th>Última actividad</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.firstName}</td>
+                <td>{user.lastName}</td>
+                <td>{user.userName}</td>
+                <td>{user.email}</td>
+                <td>{user.enabled ? 'Sí' : 'No'}</td>
+                <td>{user.administrator ? 'Sí' : 'No'}</td>
+                <td>{user.superuser ? 'Sí' : 'No'}</td>
+                <td>{user.blocked ? 'Sí' : 'No'}</td>
+                <td>{user.roleId}</td>
+                <td>{user.lastActivity ? new Date(user.lastActivity).toLocaleString() : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 };

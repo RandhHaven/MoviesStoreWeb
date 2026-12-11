@@ -1,22 +1,15 @@
+import { get, post } from '../api/httpClient';
+
+const RESOURCE = '/api/users';
+
 export default class UsersService {
-  static async getUsers() {
-    try {
-      const response = await fetch('https://localhost:44312/api/UsersUI/getUsers', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+  // GET api/users -> GenericObjectDto<UserDto> ({ list: [...] })
+  static getUsers(signal) {
+    return get(RESOURCE, { signal });
+  }
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error('Error fetching users:', error);
-      throw error;
-    }
+  // POST api/users -> registra un usuario (CreateUserCommand)
+  static createUser(userData) {
+    return post(RESOURCE, userData);
   }
 }

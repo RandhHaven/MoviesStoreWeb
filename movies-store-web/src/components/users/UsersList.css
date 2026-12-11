@@ -63,3 +63,20 @@
 .users-table td {
   font-size: 14px;
 }
+.users-list-message {
+  text-align: center;
+  color: #555;
+  font-size: 16px;
+}
+
+.users-list-container .users-list-retry {
+  width: auto;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--ms-primary);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}

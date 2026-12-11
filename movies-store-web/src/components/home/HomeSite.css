@@ -1,0 +1,36 @@
+.home-site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ms-text);
+}
+
+.home-site h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.home-site-email {
+  margin: 0 0 16px;
+  color: var(--ms-text-muted);
+}
+
+.home-site .home-site-logout {
+  width: auto;
+  height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  background-color: transparent;
+  color: var(--ms-text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.home-site .home-site-logout:hover {
+  border-color: var(--ms-primary);
+  background-color: var(--ms-primary);
+}
