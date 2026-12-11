@@ -27,7 +27,7 @@ There is no lint config and no test framework set up.
 
 - **Routing**: react-router-dom 6 in `src/router/AppRouter.jsx`; `main.jsx` wraps it in `AuthProvider`. `/login` and `/register` are public, `/` (HomeSite) and `/users` need a session.
 - **Login** calls `POST /api/users/signin` (email + password) through `AuthService` → `useLogin`; the returned JWT is kept in sessionStorage (`api/tokenStorage.js`).
-- **HTTP**: new code uses `src/api/httpClient.js`. In dev, Vite proxies `/api` to `VITE_API_PROXY_TARGET` (`.env.development`) because the API has no CORS. Legacy `RegistersService` still hard-codes `https://localhost:44312` and the non-existent `RegistersUI` routes. `GET /api/users` returns `{ list: [...] }` (GenericObjectDto), read through `useUsers`.
+- **HTTP**: new code uses `src/api/httpClient.js`. In dev, Vite proxies `/api` to `VITE_API_PROXY_TARGET` (`.env.development`) because the API has no CORS. Sign-up is anonymous: `POST /api/users` with `{ email, password }` returns `Result` (`{ succeeded, errors }`, HTTP 200 even on failure; Identity needs ≥ 8 chars with a digit and a unique email); `useRegister` then signs in automatically. Login and Register share `components/auth/AuthLayout`. `GET /api/users` returns `{ list: [...] }` (GenericObjectDto), read through `useUsers`.
 - **Components** live in `src/components/<feature>/` with a co-located `<Feature>.css` imported by the component. Shared images/SVGs are in `src/components/resources/`.
 - `src/App.jsx` and `components/gifExpertApp/` are leftover scaffolding, not mounted anywhere (and `App.jsx` has broken import paths).
 

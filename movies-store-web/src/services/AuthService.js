@@ -7,4 +7,9 @@ export default class AuthService {
   static signIn({ email, password }, signal) {
     return post(`${RESOURCE}/signin`, { email, password }, { signal, auth: false });
   }
+
+  // Alta anónima de una cuenta. Devuelve Result: { succeeded, errors }.
+  static register({ email, password }, signal) {
+    return post(RESOURCE, { email, password }, { signal, auth: false });
+  }
 }
