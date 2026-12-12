@@ -26,6 +26,10 @@ export const decodeToken = (token) => {
 const CLAIM_EMAIL = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress';
 const CLAIM_NAME = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name';
 const CLAIM_ID = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier';
+const CLAIM_ROLE = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role';
+
+// Un JWT con un solo rol lo trae como texto y con varios como arreglo.
+const toList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 
 export const getUserFromToken = (token) => {
   const claims = token ? decodeToken(token) : null;
@@ -36,5 +40,6 @@ export const getUserFromToken = (token) => {
     id: claims[CLAIM_ID] ?? claims.nameid ?? null,
     email: claims[CLAIM_EMAIL] ?? claims.email ?? '',
     userName: claims[CLAIM_NAME] ?? claims.name ?? claims.unique_name ?? '',
+    roles: toList(claims[CLAIM_ROLE] ?? claims.role),
   };
 };

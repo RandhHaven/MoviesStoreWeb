@@ -17,16 +17,20 @@ movies-store-web/src/
 │   ├── httpClient.js          # Único punto que llama a fetch (URL base, headers, token, errores)
 │   └── tokenStorage.js        # Guarda el JWT en sessionStorage y lee sus claims
 ├── context/
-│   └── AuthProvider.jsx       # Sesión global (token, usuario, logout)
+│   └── AuthProvider.jsx       # Sesión global (token, usuario, roles, isAdmin, logout)
 ├── router/
 │   ├── AppRouter.jsx          # Rutas de la SPA (react-router-dom 6)
 │   ├── PrivateRoute.jsx       # Exige sesión; si no, redirige a /login
+│   ├── AdminRoute.jsx         # Dentro de PrivateRoute: exige rol Administrator; si no, redirige a /
 │   └── PublicRoute.jsx        # Login/registro; con sesión redirige a /
+├── constants/
+│   └── accounts.js            # Roles, estados y motivos de cuenta (mismos valores que los enums de la API)
 ├── services/
 │   └── <Dominio>Service.js    # Una clase por recurso de la API (UsersService, MoviesService…)
 ├── hooks/
 │   └── use<Algo>.js           # Custom hooks: estado, carga y errores de cada caso de uso
 ├── components/
+│   ├── layout/AppLayout.jsx   # Barra superior de las pantallas con sesión
 │   ├── <feature>/
 │   │   ├── <Feature>.jsx      # Solo presentación: usa hooks y pinta
 │   │   └── <Feature>.css      # Estilos del componente, junto a él
@@ -55,7 +59,7 @@ Reglas:
 - Expone funciones `get`, `post`, `put`, `del` que:
   - Agregan `Content-Type: application/json` y, si hay sesión, `Authorization: Bearer <token>`.
   - Comprueban `response.ok`; si falla, lanzan un `ApiError` con `status` y el cuerpo de la respuesta. Los 400 de validación (FluentValidation / ProblemDetails) traen `errors` por campo.
-  - Si la respuesta es `401`, limpian la sesión para volver al login.
+  - Si la respuesta es `401` con token, avisan a `AuthProvider`, que cierra la sesión. Si el cuerpo trae `accountStatus` (la cuenta se bloqueó o inhabilitó), el login muestra el motivo.
   - Devuelven `null` en respuestas sin contenido (`204`) y el JSON parseado en las demás.
   - Aceptan un `AbortSignal` para que los hooks cancelen peticiones.
 
@@ -98,7 +102,7 @@ export default class MoviesService {
 | Service | Ruta base | Operaciones |
 |---|---|---|
 | `AuthService` | `api/users` | `POST signin` (login), `POST` (registro) |
-| `UsersService` | `api/users` | `GET` (listado) |
+| `UsersService` | `api/users` | `GET` (listado paginado, filtros `search`, `status`, `role`; solo admin), `GET me`, `GET {id}` (solo admin), `PUT {id}/status` (bloquear, inhabilitar o reactivar; solo admin) |
 | `ContentsService` | `api/catalog/contents` | `GET` paginado, `PUT {id}/published`, `DELETE {id}`, `POST {id}/credits`, `DELETE {id}/credits/{creditId}` |
 | `MoviesService` | `api/catalog/movies` | `GET` paginado, `GET {id}`, `POST`, `PUT {id}` |
 | `SeriesService` | `api/catalog/series` | `GET` paginado, `GET {id}`, `POST`, `PUT {id}`, `POST {seriesId}/seasons` |
@@ -184,7 +188,8 @@ export const useMovies = (pageNumber = 1, pageSize = 10) => {
 ## 7. Rutas
 
 - `react-router-dom` 6 (la 7 exige Node 20; el entorno usa Node 16).
-- Las rutas se declaran solo en `src/router/AppRouter.jsx`. Las pantallas que requieren sesión van dentro de `<PrivateRoute />` y las de acceso dentro de `<PublicRoute />`.
+- Las rutas se declaran solo en `src/router/AppRouter.jsx`. Las pantallas que requieren sesión van dentro de `<PrivateRoute />` y `<AppLayout />`; las de administración, además, dentro de `<AdminRoute />` (bajo `/admin/*`). Las de acceso van dentro de `<PublicRoute />`.
+- `AdminRoute` solo oculta pantallas: la API vuelve a comprobar el rol y responde 403.
 - Para navegar se usan `<Link>` y `useNavigate`, nunca `<a href>` ni `window.location`.
 
 ## 8. Estilos
@@ -196,7 +201,7 @@ export const useMovies = (pageNumber = 1, pageSize = 10) => {
 
 - Componentes funcionales con **export con nombre**: `export const MoviesList = () => { ... }`. Es la forma más usada en el proyecto.
 - Nombre del archivo y del componente en PascalCase. La carpeta va en camelCase (`components/movies/MoviesList.jsx`).
-- CSS junto al componente (`MoviesList.css`), con clases en kebab-case con el prefijo del componente (`movies-list-container`), igual que `UsersList.css`.
+- CSS junto al componente (`MoviesList.css`), con clases en kebab-case con el prefijo del componente (`movies-list-container`), igual que `UsersAdmin.css`.
 - Cada pantalla que carga datos pinta tres estados: carga, error y datos (y vacío cuando aplique).
 - Las rutas de import respetan mayúsculas y minúsculas del nombre del archivo.
 

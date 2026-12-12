@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
 import { useForm } from '../../hooks/useForm';
 import { useLogin } from '../../hooks/useLogin';
 import { AuthLayout } from '../auth/AuthLayout';
@@ -9,6 +10,7 @@ export const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, loading, error } = useLogin();
+  const { sessionMessage } = useAuth();
   const { values, handleChange } = useForm({ email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
 
@@ -38,9 +40,9 @@ export const Login = () => {
       }
     >
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        {error && (
+        {(error || sessionMessage) && (
           <div className="auth-alert" role="alert">
-            {error}
+            {error || sessionMessage}
           </div>
         )}
 

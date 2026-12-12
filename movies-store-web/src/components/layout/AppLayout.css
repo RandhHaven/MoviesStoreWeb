@@ -1,0 +1,144 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ms-bg);
+  color: var(--ms-text);
+  font-family: var(--ms-font);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--ms-border);
+  background-color: rgba(11, 11, 16, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.app-brand .auth-brand-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.app-brand-name {
+  font-family: var(--ms-font-display);
+  font-size: 22px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ms-text);
+}
+
+.app-brand-accent {
+  color: var(--ms-accent);
+}
+
+.app-nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.app-nav-link {
+  padding: 8px 12px;
+  border-radius: var(--ms-radius-sm);
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.app-nav-link:hover {
+  color: var(--ms-text);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.app-nav-link-active {
+  color: var(--ms-text);
+  box-shadow: inset 0 -2px 0 var(--ms-primary);
+}
+
+.app-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-user-email {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-user-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(245, 197, 24, 0.15);
+  color: var(--ms-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.app-header .app-logout {
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  background: transparent;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app-header .app-logout:hover {
+  border-color: var(--ms-primary);
+  background-color: var(--ms-primary);
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+@media (max-width: 640px) {
+  .app-header-inner {
+    gap: 12px;
+    padding: 0 14px;
+  }
+
+  .app-user-email,
+  .app-brand-name {
+    display: none;
+  }
+}

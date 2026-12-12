@@ -60,10 +60,12 @@ const request = async (method, path, { body, params, signal, auth = true } = {})
   const data = await parseBody(response);
 
   if (!response.ok) {
+    const error = new ApiError(response.status, typeof data === 'object' ? data : { detail: data });
     if (response.status === 401 && auth && token) {
-      unauthorizedListeners.forEach((listener) => listener());
+      // El cuerpo indica si la API cerró la sesión porque la cuenta se bloqueó o inhabilitó.
+      unauthorizedListeners.forEach((listener) => listener(error));
     }
-    throw new ApiError(response.status, typeof data === 'object' ? data : { detail: data });
+    throw error;
   }
 
   return data;

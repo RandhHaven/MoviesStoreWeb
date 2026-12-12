@@ -3,7 +3,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Login } from '../components/login/Login';
 import { Register } from '../components/register/Register';
 import { HomeSite } from '../components/home/HomeSite';
-import UsersList from '../components/users/UsersList';
+import { AppLayout } from '../components/layout/AppLayout';
+import { UsersAdmin } from '../components/usersAdmin/UsersAdmin';
+import { AdminRoute } from './AdminRoute';
 import { PrivateRoute } from './PrivateRoute';
 import { PublicRoute } from './PublicRoute';
 
@@ -16,10 +18,16 @@ export const AppRouter = () => (
       </Route>
 
       <Route element={<PrivateRoute />}>
-        <Route path="/" element={<HomeSite />} />
-        <Route path="/users" element={<UsersList />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomeSite />} />
+
+          <Route element={<AdminRoute />}>
+            <Route path="/admin/users" element={<UsersAdmin />} />
+          </Route>
+        </Route>
       </Route>
 
+      <Route path="/users" element={<Navigate to="/admin/users" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   </BrowserRouter>
