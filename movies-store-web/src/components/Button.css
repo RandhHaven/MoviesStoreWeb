@@ -44,3 +44,9 @@
   border-color: var(--ms-primary-hover);
   background-color: var(--ms-primary-hover);
 }
+
+.ui-button-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

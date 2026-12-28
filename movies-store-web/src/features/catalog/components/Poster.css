@@ -1,0 +1,30 @@
+.poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ms-radius-sm);
+  background: linear-gradient(160deg, #262633, var(--ms-surface-strong));
+}
+
+.poster-portrait {
+  aspect-ratio: 2 / 3;
+}
+
+.poster-landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-icon {
+  width: 32px;
+  height: 32px;
+  fill: var(--ms-text-muted);
+  opacity: 0.5;
+}

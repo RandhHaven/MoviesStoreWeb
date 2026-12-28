@@ -1,0 +1,44 @@
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--ms-radius);
+  color: #fff;
+  font-weight: 700;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  font-size: 48px;
+}
+
+.profile-avatar-small {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ms-radius-sm);
+  font-size: 14px;
+}
+
+.profile-avatar-color-0 { background: linear-gradient(160deg, #b3182c, #5c0d18); }
+.profile-avatar-color-1 { background: linear-gradient(160deg, #2b58a6, #14294f); }
+.profile-avatar-color-2 { background: linear-gradient(160deg, #a8651a, #563209); }
+.profile-avatar-color-3 { background: linear-gradient(160deg, #2c7560, #11382d); }
+.profile-avatar-color-4 { background: linear-gradient(160deg, #7a3aa2, #3a1a4e); }
+.profile-avatar-color-5 { background: linear-gradient(160deg, #a5472f, #4d1d12); }
+
+@media (max-width: 480px) {
+  .profile-avatar-large {
+    width: 96px;
+    height: 96px;
+    font-size: 38px;
+  }
+}

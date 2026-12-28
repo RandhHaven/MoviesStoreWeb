@@ -147,11 +147,13 @@
 /* En celular no entra todo: la etiqueta Admin sobra porque ya se ve el enlace Administración. */
 @media (max-width: 480px) {
   .app-header-inner {
-    gap: 8px;
+    gap: 6px;
+    padding: 0 10px;
   }
 
   .app-nav-link {
-    padding: 8px;
+    padding: 8px 5px;
+    font-size: 13px;
   }
 
   .app-user-badge {
@@ -159,6 +161,7 @@
   }
 
   .app-header .app-logout {
-    padding: 0 10px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 }

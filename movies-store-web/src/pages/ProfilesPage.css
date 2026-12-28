@@ -1,0 +1,45 @@
+.profiles-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 48px 16px;
+}
+
+.profiles-page-title {
+  margin: 0;
+  font-size: 32px;
+  text-align: center;
+}
+
+.profiles-page-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: 900px;
+}
+
+.profiles-page-limit {
+  margin: 0;
+  max-width: 460px;
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.profiles-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .profiles-page-title {
+    font-size: 26px;
+  }
+}

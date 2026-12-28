@@ -11,6 +11,11 @@ export const CONTENT_TYPE_LABELS = {
   [CONTENT_TYPE.SERIES]: 'Serie',
 };
 
+export const CONTENT_TYPE_PLURAL_LABELS = {
+  [CONTENT_TYPE.MOVIE]: 'Películas',
+  [CONTENT_TYPE.SERIES]: 'Series',
+};
+
 export const AGE_RATING = {
   ALL_AGES: 0,
   PLUS_7: 7,

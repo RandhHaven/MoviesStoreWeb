@@ -1,0 +1,8 @@
+.rating-summary {
+  margin: 0;
+  font-size: 14px;
+}
+
+.rating-summary-star {
+  color: var(--ms-accent);
+}

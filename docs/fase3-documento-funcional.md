@@ -186,7 +186,7 @@ Diálogo de alta y edición
 
 - Valorar abre un diálogo con 1 a 5 estrellas y una reseña opcional de hasta 2000 caracteres. Si el perfil ya valoró, permite cambiarla o borrarla (RN-10).
 - La reseña es pública y muestra el nombre del perfil: el diálogo lo avisa.
-- Si la clasificación supera la del perfil, se informa y se ocultan Ver, Mi lista y Valorar.
+- Si la clasificación supera la del perfil, se informa y se ocultan Ver, Mi lista, Tráiler y Valorar.
 
 ### P-05. Detalle de serie
 

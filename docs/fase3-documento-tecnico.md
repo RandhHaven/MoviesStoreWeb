@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.2 (paso W1 implementado; W2 a W7, propuesta) |
+| Versión | 1.4 (pasos W1 a W3 implementados; W4 a W7, propuesta) |
 | Fecha | 28/12/2026 |
 | API de referencia | MoviesStoreApi `2f880ab`, Fase 3 completa |
 | Base de la web | MoviesStoreWeb `20784c1` más la reestructuración por features del 28/12/2026 |
@@ -63,7 +63,7 @@ Los loaders necesitan un *data router*. `src/app/router.jsx` ya usa `createBrows
 | Refrescar después de guardar | `useRevalidator()` dentro del hook, expuesto como `reload` |
 | Filtros y página | En la URL (`useSearchParams`): el loader los lee de `request.url` y el botón Atrás funciona |
 
-Los datos secundarios no deben tumbar la pantalla. Si falla el resumen de valoraciones, el detalle se muestra igual: ese `catch` va en el loader.
+Los datos secundarios no deben tumbar la pantalla. Si falla el resumen de valoraciones, el detalle se muestra igual. Lo resuelve `optional(promesa, valorAlternativo)` en [optional.js](../movies-store-web/src/app/loaders/optional.js), que deja pasar la sesión vencida, la navegación cancelada y el perfil borrado. Si no se pudo saber si el título está en *Mi lista* o si ya fue valorado, la pantalla no ofrece esa acción.
 
 ### 2.3 Los loaders se ejecutan antes que `PrivateRoute`
 
@@ -74,35 +74,28 @@ La solución es envolver los loaders y conservar los guardas actuales:
 - `withSession(loader)`: sin sesión devuelve `null` sin llamar a la API, y `PrivateRoute` redirige a `/login` recordando el destino. Si el token venció con la aplicación abierta, avisa a `AuthProvider` para que cierre la sesión.
 - `withRole(role, loader)`: además exige el rol; si falta, vuelve al inicio.
 
-Ambos están en [withSession.js](../movies-store-web/src/app/loaders/withSession.js). En W2 se agrega la guarda del perfil:
+Ambos están en [withSession.js](../movies-store-web/src/app/loaders/withSession.js). [withProfile.js](../movies-store-web/src/app/loaders/withProfile.js) agrega la guarda del perfil:
 
-```js
-// Pantallas que trabajan sobre un perfil: sin perfil elegido se va al selector.
-export const withProfile = (loader) =>
-  withRole(ROLES.CONSUMER, (args) => {
-    const profile = profileStorage.get(args.user.id);
-    return profile ? loader({ ...args, profile }) : redirect('/profiles');
-  });
-```
+- `withProfile(loader)`: solo consumidores y con perfil elegido; sin él se va a `/profiles`. El loader recibe `profile`.
 
 Inicio, catálogo y detalle también los ve el administrador. Usan `withCatalogAccess`: exige perfil solo si el usuario es consumidor y pasa `profile: null` al administrador, con lo que el loader omite las peticiones de consumo.
 
 ### 2.4 Perfil activo
 
 - `api/profileStorage.js` guarda en `sessionStorage` el perfil elegido junto al id de la cuenta. Si el id no coincide con el del token, lo ignora.
-- `features/profiles/context/ProfileProvider.jsx` lo expone (`profile`, `selectProfile`, `clearProfile`), dentro de `AuthProvider`. El hook es `useProfile`.
-- Se borra al cerrar sesión y al borrar el perfil. Al editarlo, se actualiza la copia guardada.
+- `useProfile` lo expone (`profile`, `selectProfile`). Lee del almacenamiento con `useSyncExternalStore`: loaders y componentes comparten una sola fuente y no hace falta un contexto propio.
+- Se borra al cerrar sesión. `profilesLoader` ajusta la copia guardada cada vez que trae los perfiles: la actualiza si se editó y la borra si ya no existe.
 - Si una petición con el perfil responde 404 con `Profile` en el detalle (otra pestaña lo borró), se limpia y se vuelve a `/profiles`.
 
 El loader lee del almacenamiento y no del contexto porque se ejecuta fuera de React, igual que hace hoy `httpClient` con el token.
 
 ### 2.5 Rutas y loaders por área
 
-`src/app/router.jsx` solo ensambla. Existen `authRoutes`, `catalogRoutes` (con `/`), `adminRoutes` (con `/admin/users`) y `withSession.js`; el resto se crea con sus pantallas:
+`src/app/router.jsx` solo ensambla. Existen `authRoutes`, `catalogRoutes` (con `/`), `consumptionRoutes` (con `/profiles`), `adminRoutes` (con `/admin/users`), `withSession.js`, `withProfile.js`, `catalogLoaders.js` y `consumptionLoaders.js`; el resto se crea con sus pantallas:
 
 ```
 src/app/
-├── App.jsx                    agrega ProfileProvider dentro de AuthProvider
+├── App.jsx                    sesión y rutas
 ├── router.jsx                 ensambla las rutas
 ├── routes/
 │   ├── authRoutes.jsx         /login, /register
@@ -112,6 +105,7 @@ src/app/
 │   └── adminRoutes.jsx        /admin/*
 └── loaders/
     ├── withSession.js
+    ├── withProfile.js
     ├── catalogLoaders.js
     ├── consumptionLoaders.js
     ├── commerceLoaders.js
@@ -131,7 +125,7 @@ Los loaders se importan de forma normal, no con `React.lazy`: así los datos y e
 |---|---|
 | Catálogo | `PrivateRoute` → `MainLayout` |
 | Mi lista, historial y cuenta | `PrivateRoute` → `MainLayout` → `ConsumerRoute` |
-| Perfiles y reproductor | `PrivateRoute` → `ConsumerRoute`, sin barra superior: necesitan su propio `<Suspense>` |
+| Perfiles y reproductor | `PrivateRoute` → `ConsumerRoute` → `FullScreenLayout`, sin barra superior |
 | Administración | `PrivateRoute` → `MainLayout` → `AdminRoute` |
 | Planes | `MainLayout`, con o sin sesión |
 
@@ -222,10 +216,10 @@ export default class WatchlistService {
 | Tipo | Hooks |
 |---|---|
 | Base | `useLoaderResource`: une `useLoaderData` y `useRevalidator` |
-| Lectura | `useProfiles`, `useHome`, `useCatalog`, `useMovieDetail`, `useSeriesDetail`, `useWatchlist`, `useWatchHistory`, `usePlans`, `useCheckout`, `useSubscription`, `useMyPayments`, `usePlansAdmin`, `useSubscriptionsAdmin`, `usePaymentsAdmin` |
+| Lectura | `useProfiles`, `useHome`, `useCatalog`, `useContentDetail` (películas y series), `useReviews`, `useWatchlist`, `useWatchHistory`, `usePlans`, `useCheckout`, `useSubscription`, `useMyPayments`, `usePlansAdmin`, `useSubscriptionsAdmin`, `usePaymentsAdmin` |
 | Lectura por evento | `usePlanQuote` (cotiza al cambiar medio, banco o cuotas), `usePlayback` (también recibe los datos del loader) |
 | Escritura | `useSaveProfile`, `useDeleteProfile`, `useToggleWatchlist`, `useSaveRating`, `useDeleteRating`, `useSubscribe`, `useRenewSubscription`, `useCancelSubscription`, `useSavePlan`, `useDeletePlan`, `useWatchProgress` |
-| Contexto y URL | `useProfile`, `useQueryFilters` (filtros y página en la URL) |
+| Contexto y URL | `useProfile`, `useQueryFilters` (filtros y página en la URL), `useSearchText` (buscador que se aplica al dejar de escribir) |
 
 ```js
 // src/hooks/useLoaderResource.js
@@ -271,16 +265,16 @@ export const useToggleWatchlist = (contentId, initialInList) => {
 
 ## 6. Componentes compartidos y archivos modificados
 
-**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`.
+**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`, `Checkbox`, `ButtonLink` (enlace externo).
 
 **Componentes nuevos sin ruta**
 
 | Componente | Uso |
 |---|---|
-| `features/catalog/components/`: `ContentCard`, `ContentRow`, `ContentHero` | Tarjeta de póster, fila horizontal y cabecera del detalle |
-| `features/watchlist/components/WatchlistButton` | Agregar o quitar de *Mi lista* |
-| `features/ratings/components/`: `RatingStars`, `RatingDialog`, `ReviewsList` | Valorar y leer reseñas |
-| `features/profiles/components/`: `ProfileFormDialog`, `ProfileMenu` | Alta y edición de perfil, menú de la barra |
+| `features/catalog/components/` (**implementado**): `ContentCard`, `ContentRow`, `CatalogFilters`, `ContentDetail`, `CreditsList`, `EpisodesSection`, `Poster` | Tarjeta de póster, fila horizontal, filtros, y detalle con reparto y episodios |
+| `features/watchlist/components/WatchlistButton` (**implementado**) | Agregar o quitar de *Mi lista* |
+| `features/ratings/components/` (**implementado**): `ReviewsSection`, `ReviewsList`, `RatingDialog`, `DeleteRatingDialog`, `RatingInput`, `RatingStars`, `RatingSummary` | Valorar y leer reseñas |
+| `features/profiles/components/` (**implementado**): `ProfileCard`, `AddProfileCard`, `ProfileAvatar`, `ProfileFormDialog`, `DeleteProfileDialog`, `ProfileMenu` | Selector, alta, edición y borrado de perfiles, y menú de la barra |
 | `features/commerce/components/`: `PlanFormDialog`, `QuoteSummary` | Alta y edición de plan, desglose del precio |
 | `layouts/AdminNav` | Pestañas de administración |
 
@@ -288,11 +282,9 @@ export const useToggleWatchlist = (contentId, initialInList) => {
 
 | Archivo | Cambio |
 |---|---|
-| `app/App.jsx` | Agrega `ProfileProvider` dentro de `AuthProvider` |
 | `app/router.jsx` | Áreas de consumo y comercio (2.5) |
-| `features/auth/context/AuthProvider.jsx` | `logout` borra también el perfil activo |
 | `api/httpClient.js` | Acepta `keepalive` para guardar el progreso al salir del reproductor |
-| `layouts/MainLayout.jsx` y `.css` | Navegación nueva, menú de perfil y versión sin sesión para `/plans` |
+| `layouts/MainLayout.jsx` y `.css` | Navegación nueva, enlaces de historial, suscripción y pagos en el menú de perfil, y versión sin sesión para `/plans` |
 | `pages/HomePage.jsx` y `.css` | Reemplaza el texto provisorio por las filas de contenido |
 | `INSTRUCCIONES-SPA.md` y `CLAUDE.md` | Loaders, rutas por área y services nuevos |
 
@@ -370,13 +362,21 @@ Ninguna impide empezar. Se indica cómo se resuelve hoy en el front.
 | Paso | Contenido | Depende de |
 |---|---|---|
 | W1 (**implementado**) | Rutas por área, guardas de loaders, constantes, filtros en la URL y componentes compartidos | — |
-| W2 | Perfiles (P-01) y perfil activo | W1 |
-| W3 | Inicio, catálogo y detalles (P-02 a P-05), con *Mi lista* y valoraciones | W2 |
+| W2 (**implementado**) | Perfiles (P-01) y perfil activo | W1 |
+| W3 (**implementado**) | Inicio, catálogo y detalles (P-02 a P-05), con *Mi lista* y valoraciones | W2 |
 | W4 | *Mi lista* e historial (P-07, P-08) | W3 |
 | W5 | Planes, pago, suscripción y pagos (P-09 a P-12) | W1 |
 | W6 | Reproductor (P-06) | W3, W5 |
 | W7 | Administración (P-13 a P-15) | W1 |
 
+**Pendiente en las pantallas de W3, hasta que existan sus destinos:**
+
+| Falta | Llega con |
+|---|---|
+| *Ver todo* en la fila *Mi lista* y enlace en la barra | W4 |
+| Aviso "No tienes una suscripción vigente" en Inicio | W5 |
+| Botón *Ver* en películas y episodios. *Seguir viendo* abre el detalle, no el reproductor | W6 |
+
 Cada paso termina con `npm run build` sin errores y una prueba manual contra la API local. El proyecto no tiene tests automáticos. No se hace commit ni push.
 
-**Requisito para probar:** la base StoreDB tiene planes y medios de pago, pero **el catálogo está vacío**. Antes de W3 hay que cargar por la API géneros, al menos una película y una serie publicadas, y un video activo para W6. La web no tiene pantallas para cargarlo.
+**Requisito para probar:** la base StoreDB tiene planes y medios de pago, pero **el catálogo está vacío**. Para ver W3 con datos reales hay que cargar por la API géneros, al menos una película y una serie publicadas, y un video activo para W6. La web no tiene pantallas para cargarlo.

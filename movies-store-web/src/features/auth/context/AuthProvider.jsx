@@ -1,6 +1,7 @@
 // src/features/auth/context/AuthProvider.jsx
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { onUnauthorized } from '@/api/httpClient';
+import { profileStorage } from '@/api/profileStorage';
 import { getUserFromToken, tokenStorage } from '@/api/tokenStorage';
 import { ROLES, inactiveAccountMessage } from '@/constants/accounts';
 
@@ -35,6 +36,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = useCallback(() => {
     tokenStorage.clear();
+    profileStorage.clear();
     setSession({ token: null, user: null });
   }, []);
 

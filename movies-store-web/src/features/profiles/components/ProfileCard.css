@@ -1,0 +1,81 @@
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 160px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--ms-radius);
+  background: transparent;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+button.profile-card {
+  cursor: pointer;
+}
+
+button.profile-card .profile-avatar,
+.profile-card-add-icon {
+  transition: box-shadow 0.2s ease;
+}
+
+button.profile-card:hover:not(:disabled) .profile-avatar,
+button.profile-card:hover:not(:disabled) .profile-card-add-icon {
+  box-shadow: 0 0 0 3px var(--ms-accent);
+}
+
+button.profile-card:focus-visible {
+  outline: 2px solid var(--ms-accent);
+}
+
+button.profile-card:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.profile-card-name {
+  max-width: 100%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.profile-card-kids {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(245, 197, 24, 0.15);
+  color: var(--ms-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.profile-card-add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border: 2px dashed var(--ms-border);
+  border-radius: var(--ms-radius);
+  color: var(--ms-text-muted);
+  font-size: 44px;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    width: 146px;
+  }
+
+  .profile-card-add-icon {
+    width: 96px;
+    height: 96px;
+  }
+}

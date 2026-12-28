@@ -1,0 +1,8 @@
+.full-screen-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ms-bg);
+  color: var(--ms-text);
+  font-family: var(--ms-font);
+}

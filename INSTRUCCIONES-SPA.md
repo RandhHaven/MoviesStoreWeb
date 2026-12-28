@@ -21,7 +21,8 @@ movies-store-web/src/
 │   └── loaders/               # withSession, withRole y <área>Loaders.js: datos de cada pantalla
 ├── api/
 │   ├── httpClient.js          # Único punto que llama a fetch (URL base, headers, token, errores)
-│   └── tokenStorage.js        # Guarda el JWT en sessionStorage y lee sus claims
+│   ├── tokenStorage.js        # Guarda el JWT en sessionStorage y lee sus claims
+│   └── profileStorage.js      # Perfil activo; en componentes se usa useProfile
 ├── assets/                    # styles/index.css (tema), imágenes y SVG
 ├── components/                # UI genérica, sin dominio: Button, Input, FormField, Modal, Alert, Pagination…
 ├── constants/                 # Valores compartidos entre features (mismos valores que los enums de la API)
@@ -33,7 +34,7 @@ movies-store-web/src/
 │       ├── services/          # <Recurso>Service.js, una clase por recurso de la API
 │       └── utils/             # Reglas y textos puros del dominio
 ├── hooks/                     # Hooks globales: useApi, useLoaderResource, useQueryFilters, useForm…
-├── layouts/                   # MainLayout (con sesión) y AuthLayout (login, registro), con <Outlet />
+├── layouts/                   # MainLayout (con sesión), AuthLayout (login, registro) y FullScreenLayout (sin barra)
 ├── pages/                     # Una página por ruta: conecta hooks y componentes
 └── utils/                     # Funciones puras globales
 ```
@@ -41,7 +42,7 @@ movies-store-web/src/
 Reglas de dependencias:
 
 - `app` → `pages` y `layouts` → `features` → `components`, `hooks`, `api`, `constants`, `utils`. Nunca al revés.
-- `components/` no importa de `features/`. Una feature solo usa de otra `auth/hooks/useAuth`; lo que compartan más de dos va a la carpeta global.
+- `components/` no importa de `features/`. Una feature solo usa de otra `auth/hooks/useAuth` y `profiles/hooks/useProfile`; lo que compartan más de dos va a la carpeta global.
 - Entre carpetas se importa con `@/` (alias de `src/`); dentro de la misma feature, con ruta relativa.
 - `api/` y `constants/` son infraestructura compartida: no pertenecen a una sola feature ni son funciones puras.
 
@@ -218,10 +219,11 @@ export const plansAdminLoader = withRole(ROLES.ADMINISTRATOR, ({ request }) =>
 );
 ```
 
-- Los loaders corren **antes** que `PrivateRoute`: los que necesitan sesión se envuelven siempre con `withSession` o `withRole`.
+- Los loaders corren **antes** que `PrivateRoute`: los que necesitan sesión se envuelven siempre con `withSession` o `withRole`. Si trabajan sobre un perfil, con `withProfile`; inicio, catálogo y detalle, con `withCatalogAccess`.
 - Se pasa `request.signal` al service, y las peticiones independientes van en `Promise.all`.
 - El componente no usa `useLoaderData`: lo hace el hook del dominio con `useLoaderResource`, que también da `reload`.
 - Los filtros y la página de un listado van en la URL: `useQueryFilters` en el componente y `readRequestFilters` en el loader, con los mismos valores por defecto.
+- Un dato secundario se pide con `optional(promesa, valorAlternativo)` (`app/loaders/optional.js`): si falla, el resto de la pantalla se muestra igual.
 - Un 404 esperado (sin suscripción, sin valoración) se convierte en `null` con `nullIfNotFound`.
 - Los errores 400 se muestran traducidos con `apiFieldErrors`; los textos están en `constants/apiMessages.js`.
 - `UsersPage` es anterior a esta regla y carga con `useUsers`.

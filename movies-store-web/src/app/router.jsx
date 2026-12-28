@@ -2,13 +2,16 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { RouteError } from '@/components/RouteError';
 import { AdminRoute } from '@/features/auth/components/AdminRoute';
+import { ConsumerRoute } from '@/features/auth/components/ConsumerRoute';
 import { PrivateRoute } from '@/features/auth/components/PrivateRoute';
 import { PublicRoute } from '@/features/auth/components/PublicRoute';
 import { AuthLayout } from '@/layouts/AuthLayout';
+import { FullScreenLayout } from '@/layouts/FullScreenLayout';
 import { MainLayout } from '@/layouts/MainLayout';
 import { adminRoutes } from './routes/adminRoutes';
 import { authRoutes } from './routes/authRoutes';
 import { catalogRoutes } from './routes/catalogRoutes';
+import { fullScreenRoutes } from './routes/consumptionRoutes';
 
 // Solo ensambla guardas y layouts: cada área define sus páginas en ./routes y sus datos en ./loaders.
 export const router = createBrowserRouter([
@@ -31,6 +34,10 @@ export const router = createBrowserRouter([
                 children: [...catalogRoutes, { element: <AdminRoute />, children: adminRoutes }],
               },
             ],
+          },
+          {
+            element: <ConsumerRoute />,
+            children: [{ element: <FullScreenLayout />, children: fullScreenRoutes }],
           },
         ],
       },

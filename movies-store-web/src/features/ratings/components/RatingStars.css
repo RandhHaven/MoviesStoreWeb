@@ -1,0 +1,9 @@
+.rating-stars {
+  color: var(--ms-accent);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.rating-stars-off {
+  color: rgba(255, 255, 255, 0.2);
+}

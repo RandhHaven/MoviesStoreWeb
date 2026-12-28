@@ -1,0 +1,84 @@
+.content-row {
+  min-width: 0;
+}
+
+.content-row-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 32px;
+  margin-bottom: 12px;
+}
+
+.content-row-title {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
+}
+
+.content-row-link {
+  color: var(--ms-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.content-row-link:hover {
+  text-decoration: underline;
+}
+
+.content-row-arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.content-row-arrows button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ms-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ms-text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.content-row-arrows button:hover:not(:disabled) {
+  border-color: var(--ms-text-muted);
+}
+
+.content-row-arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.content-row-list {
+  display: grid;
+  grid-auto-columns: 160px;
+  grid-auto-flow: column;
+  gap: 16px;
+  /* El relleno deja lugar al contorno de foco, que el desplazamiento recortaría. */
+  margin: 0 -4px;
+  padding: 4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.content-row-list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .content-row-list {
+    grid-auto-columns: 128px;
+    gap: 12px;
+  }
+
+  /* En pantallas táctiles la fila se desliza con el dedo. */
+  .content-row-arrows {
+    display: none;
+  }
+}

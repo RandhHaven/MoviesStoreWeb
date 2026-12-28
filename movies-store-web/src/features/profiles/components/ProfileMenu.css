@@ -1,0 +1,74 @@
+.profile-menu {
+  position: relative;
+}
+
+.profile-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--ms-radius-sm);
+  background: transparent;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-menu-button:hover,
+.profile-menu-button[aria-expanded='true'] {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.profile-menu-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu-arrow {
+  border: 5px solid transparent;
+  border-top-color: var(--ms-text-muted);
+  border-bottom: 0;
+}
+
+.profile-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  background-color: var(--ms-surface-strong);
+  box-shadow: var(--ms-shadow);
+}
+
+.profile-menu-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--ms-radius-sm);
+  background: transparent;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-menu-item:hover,
+.profile-menu-item:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 480px) {
+  .profile-menu-name {
+    max-width: 90px;
+  }
+}

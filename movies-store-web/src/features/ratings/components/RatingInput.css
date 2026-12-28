@@ -1,0 +1,56 @@
+.rating-input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rating-input-label {
+  padding: 0;
+  color: var(--ms-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rating-input-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.rating-input-star {
+  position: relative;
+  padding: 0 4px;
+  border-radius: var(--ms-radius-sm);
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 34px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.rating-input-star:hover {
+  color: var(--ms-text-muted);
+}
+
+.rating-input-star-on,
+.rating-input-star-on:hover {
+  color: var(--ms-accent);
+}
+
+.rating-input-star:focus-within {
+  outline: 2px solid var(--ms-accent);
+}
+
+/* Ocultos a la vista, pero no para el teclado ni los lectores de pantalla. */
+.rating-input-star input,
+.rating-input-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.rating-input-error {
+  color: var(--ms-danger-text);
+  font-size: 13px;
+}
