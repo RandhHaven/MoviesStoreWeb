@@ -1,0 +1,36 @@
+.ui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.ui-modal {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  background-color: var(--ms-surface-strong);
+  box-shadow: var(--ms-shadow);
+  color: var(--ms-text);
+}
+
+.ui-modal-title {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  color: var(--ms-text);
+  text-align: left;
+}
+
+.ui-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}

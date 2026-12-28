@@ -1,0 +1,28 @@
+.ui-input {
+  width: auto;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  outline: none;
+  box-shadow: none;
+  background-color: var(--ms-surface-strong);
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ui-input:focus {
+  border-color: var(--ms-accent);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.18);
+}
+
+.ui-input[aria-invalid='true'] {
+  border-color: var(--ms-primary);
+}
+
+.ui-textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+}

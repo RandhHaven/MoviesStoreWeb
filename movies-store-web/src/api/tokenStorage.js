@@ -1,3 +1,4 @@
+// src/api/tokenStorage.js
 // Guarda el JWT de la sesión. sessionStorage: la sesión se cierra al cerrar el navegador.
 const TOKEN_KEY = 'moviesstore.token';
 

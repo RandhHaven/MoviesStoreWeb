@@ -1,3 +1,4 @@
+// src/constants/accounts.js
 // Valores de los enums de MoviesStoreApi (AccountStatus, AccountStatusReason) y roles de Identity.
 
 export const ROLES = {

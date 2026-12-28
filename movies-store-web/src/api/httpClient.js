@@ -1,3 +1,4 @@
+// src/api/httpClient.js
 // Cliente HTTP único de la SPA: URL base, token, parseo de respuestas y errores.
 import { tokenStorage } from './tokenStorage';
 
@@ -19,6 +20,9 @@ export const onUnauthorized = (listener) => {
   unauthorizedListeners.add(listener);
   return () => unauthorizedListeners.delete(listener);
 };
+
+// Avisa que el token ya no sirve. AuthProvider escucha y cierra la sesión.
+export const notifyUnauthorized = (error) => unauthorizedListeners.forEach((listener) => listener(error));
 
 const buildUrl = (path, params) => {
   const url = `${BASE_URL}${path}`;
@@ -63,7 +67,7 @@ const request = async (method, path, { body, params, signal, auth = true } = {})
     const error = new ApiError(response.status, typeof data === 'object' ? data : { detail: data });
     if (response.status === 401 && auth && token) {
       // El cuerpo indica si la API cerró la sesión porque la cuenta se bloqueó o inhabilitó.
-      unauthorizedListeners.forEach((listener) => listener(error));
+      notifyUnauthorized(error);
     }
     throw error;
   }

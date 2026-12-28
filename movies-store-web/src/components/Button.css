@@ -1,0 +1,46 @@
+.ui-button {
+  width: auto;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  background-color: transparent;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ui-button:hover:not(:disabled) {
+  border-color: var(--ms-text-muted);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-button-small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.ui-button-primary {
+  border-color: var(--ms-accent);
+  color: var(--ms-accent);
+}
+
+.ui-button-danger {
+  border-color: var(--ms-primary);
+  background-color: var(--ms-primary);
+  color: #fff;
+}
+
+.ui-button-danger:hover:not(:disabled) {
+  border-color: var(--ms-primary-hover);
+  background-color: var(--ms-primary-hover);
+}

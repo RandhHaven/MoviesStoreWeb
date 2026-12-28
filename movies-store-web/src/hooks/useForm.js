@@ -1,3 +1,4 @@
+// src/hooks/useForm.js
 import { useCallback, useState } from 'react';
 
 // Estado de formulario controlado: los inputs se enlazan por su atributo name.

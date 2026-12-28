@@ -1,0 +1,10 @@
+.users-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.users-filters-search {
+  flex: 1;
+  min-width: 220px;
+}

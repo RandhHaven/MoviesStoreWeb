@@ -1,3 +1,4 @@
+// src/hooks/useApi.js
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Hook base: ejecuta una petición y expone data, loading y error.

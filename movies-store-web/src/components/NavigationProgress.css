@@ -1,0 +1,23 @@
+/* La demora evita un destello en las cargas rápidas. */
+.ui-navigation-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ms-primary), var(--ms-accent));
+  transform-origin: left;
+  animation: ui-navigation-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.15s both;
+}
+
+@keyframes ui-navigation-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-navigation-progress {
+    animation: none;
+  }
+}

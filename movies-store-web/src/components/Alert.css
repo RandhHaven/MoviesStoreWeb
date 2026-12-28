@@ -1,0 +1,33 @@
+.ui-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--ms-radius-sm);
+  font-size: 14px;
+}
+
+.ui-alert-success {
+  border-left: 3px solid #2ecc71;
+  background-color: rgba(46, 204, 113, 0.12);
+  color: #8ee6b4;
+}
+
+.ui-alert-error {
+  border-left: 3px solid var(--ms-primary);
+  background-color: var(--ms-danger-bg);
+  color: var(--ms-danger-text);
+}
+
+.ui-alert-close {
+  width: auto;
+  height: auto;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}

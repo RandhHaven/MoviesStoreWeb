@@ -1,0 +1,33 @@
+.ui-route-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.ui-route-error-title {
+  margin: 0;
+  font-size: 26px;
+}
+
+.ui-route-error-text {
+  margin: 0;
+  color: var(--ms-text-muted);
+}
+
+.ui-route-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.ui-route-error-link {
+  color: var(--ms-accent);
+  font-size: 14px;
+  font-weight: 600;
+}

@@ -1,0 +1,131 @@
+/* Pantallas de acceso: muro de carteles de fondo + tarjeta oscura. */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background-color: var(--ms-bg);
+  font-family: var(--ms-font);
+}
+
+/* Fondo fijo: no se desplaza al enfocar campos ni al hacer scroll. */
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Muro de carteles decorativo, inclinado y en movimiento lento. */
+.auth-posters {
+  position: absolute;
+  inset: -20%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  transform: rotate(-12deg);
+  animation: auth-posters-scroll 60s linear infinite alternate;
+}
+
+.auth-poster {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--ms-radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0.55;
+}
+
+.auth-poster-0 { background: linear-gradient(160deg, #7a1020 0%, #2b0a12 70%); }
+.auth-poster-1 { background: linear-gradient(160deg, #1d3a6e 0%, #0c1426 70%); }
+.auth-poster-2 { background: linear-gradient(160deg, #a8651a 0%, #2a1606 70%); }
+.auth-poster-3 { background: linear-gradient(160deg, #255c4a 0%, #08201a 70%); }
+.auth-poster-4 { background: linear-gradient(160deg, #5a2a78 0%, #1a0b24 70%); }
+.auth-poster-5 { background: linear-gradient(160deg, #3d3d48 0%, #111116 70%); }
+.auth-poster-6 { background: linear-gradient(160deg, #8c2f1c 0%, #26100a 70%); }
+
+@keyframes auth-posters-scroll {
+  from { translate: 0 0; }
+  to { translate: 0 -8%; }
+}
+
+/* Viñeta que oscurece los bordes y deja la tarjeta en primer plano. */
+.auth-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(11, 11, 16, 0.55) 0%, rgba(11, 11, 16, 0.95) 70%),
+    linear-gradient(180deg, rgba(11, 11, 16, 0.6) 0%, rgba(11, 11, 16, 0.2) 50%, rgba(11, 11, 16, 0.9) 100%);
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 36px 32px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  background-color: var(--ms-surface);
+  box-shadow: var(--ms-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ms-text);
+}
+
+/* Franja tipo marquesina en el borde superior de la tarjeta. */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--ms-primary), var(--ms-accent));
+}
+
+.auth-brand-row {
+  text-align: center;
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.auth-brand-icon {
+  width: 30px;
+  height: 30px;
+  fill: var(--ms-primary);
+}
+
+.auth-brand-name {
+  font-family: var(--ms-font-display);
+  font-size: 30px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ms-text);
+}
+
+.auth-brand-accent {
+  color: var(--ms-accent);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 32px 22px 26px;
+  }
+
+  .auth-posters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-posters {
+    animation: none;
+  }
+}

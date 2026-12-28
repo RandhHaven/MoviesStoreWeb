@@ -13,30 +13,37 @@ Guía obligatoria para cualquier desarrollo en `movies-store-web/`. Las convenci
 
 ```
 movies-store-web/src/
+├── main.jsx                   # Punto de entrada
+├── app/
+│   ├── App.jsx                # AuthProvider + RouterProvider
+│   ├── router.jsx             # Ensambla guardas, layouts y rutas (createBrowserRouter, errorElement)
+│   ├── routes/                # <área>Routes.jsx: rutas y páginas (React.lazy) de cada área
+│   └── loaders/               # withSession, withRole y <área>Loaders.js: datos de cada pantalla
 ├── api/
 │   ├── httpClient.js          # Único punto que llama a fetch (URL base, headers, token, errores)
 │   └── tokenStorage.js        # Guarda el JWT en sessionStorage y lee sus claims
-├── context/
-│   └── AuthProvider.jsx       # Sesión global (token, usuario, roles, isAdmin, logout)
-├── router/
-│   ├── AppRouter.jsx          # Rutas de la SPA (react-router-dom 6)
-│   ├── PrivateRoute.jsx       # Exige sesión; si no, redirige a /login
-│   ├── AdminRoute.jsx         # Dentro de PrivateRoute: exige rol Administrator; si no, redirige a /
-│   └── PublicRoute.jsx        # Login/registro; con sesión redirige a /
-├── constants/
-│   └── accounts.js            # Roles, estados y motivos de cuenta (mismos valores que los enums de la API)
-├── services/
-│   └── <Dominio>Service.js    # Una clase por recurso de la API (UsersService, MoviesService…)
-├── hooks/
-│   └── use<Algo>.js           # Custom hooks: estado, carga y errores de cada caso de uso
-├── components/
-│   ├── layout/AppLayout.jsx   # Barra superior de las pantallas con sesión
-│   ├── <feature>/
-│   │   ├── <Feature>.jsx      # Solo presentación: usa hooks y pinta
-│   │   └── <Feature>.css      # Estilos del componente, junto a él
-│   └── resources/             # Imágenes y SVG compartidos
-└── main.jsx
+├── assets/                    # styles/index.css (tema), imágenes y SVG
+├── components/                # UI genérica, sin dominio: Button, Input, FormField, Modal, Alert, Pagination…
+├── constants/                 # Valores compartidos entre features (mismos valores que los enums de la API)
+├── features/
+│   └── <dominio>/             # auth, users…
+│       ├── components/        # Componentes exclusivos del dominio (.jsx + .css)
+│       ├── context/           # Solo si el dominio comparte estado (auth/AuthProvider)
+│       ├── hooks/             # use<Algo>.js
+│       ├── services/          # <Recurso>Service.js, una clase por recurso de la API
+│       └── utils/             # Reglas y textos puros del dominio
+├── hooks/                     # Hooks globales: useApi, useLoaderResource, useQueryFilters, useForm…
+├── layouts/                   # MainLayout (con sesión) y AuthLayout (login, registro), con <Outlet />
+├── pages/                     # Una página por ruta: conecta hooks y componentes
+└── utils/                     # Funciones puras globales
 ```
+
+Reglas de dependencias:
+
+- `app` → `pages` y `layouts` → `features` → `components`, `hooks`, `api`, `constants`, `utils`. Nunca al revés.
+- `components/` no importa de `features/`. Una feature solo usa de otra `auth/hooks/useAuth`; lo que compartan más de dos va a la carpeta global.
+- Entre carpetas se importa con `@/` (alias de `src/`); dentro de la misma feature, con ruta relativa.
+- `api/` y `constants/` son infraestructura compartida: no pertenecen a una sola feature ni son funciones puras.
 
 ## 3. Flujo de capas
 
@@ -63,13 +70,13 @@ Reglas:
   - Devuelven `null` en respuestas sin contenido (`204`) y el JSON parseado en las demás.
   - Aceptan un `AbortSignal` para que los hooks cancelen peticiones.
 
-## 5. Capa de servicios (`src/services`)
+## 5. Capa de servicios (`src/features/<dominio>/services`)
 
 Se mantiene el patrón actual: **clase exportada por defecto con métodos `static async`**.
 
 ```js
-// src/services/MoviesService.js
-import { get, post, put } from '../api/httpClient';
+// src/features/catalog/services/MoviesService.js
+import { get, post, put } from '@/api/httpClient';
 
 const RESOURCE = '/api/catalog/movies';
 
@@ -122,7 +129,7 @@ Notas de la API:
 - Los listados simples devuelven `GenericObjectDto` (colección dentro de un objeto contenedor).
 - Si se necesita un endpoint que no existe, se pide en la API. No se inventan rutas en el front.
 
-## 6. Custom Hooks (`src/hooks`)
+## 6. Custom Hooks (`src/features/<dominio>/hooks` y `src/hooks`)
 
 - Nombre en camelCase con prefijo `use`: `useMovies`, `useMovie`, `useLogin`, `useGenres`.
 - Un archivo por hook, con `export const useX = (...) => { ... }`.
@@ -166,8 +173,8 @@ export const useApi = (request, deps = [], { immediate = true } = {}) => {
 - Hooks de dominio construidos sobre el genérico, con una API clara para el componente:
 
 ```js
-// src/hooks/useMovies.js
-import { useApi } from './useApi';
+// src/features/catalog/hooks/useMovies.js
+import { useApi } from '@/hooks/useApi';
 import MoviesService from '../services/MoviesService';
 
 export const useMovies = (pageNumber = 1, pageSize = 10) => {
@@ -188,20 +195,51 @@ export const useMovies = (pageNumber = 1, pageSize = 10) => {
 ## 7. Rutas
 
 - `react-router-dom` 6 (la 7 exige Node 20; el entorno usa Node 16).
-- Las rutas se declaran solo en `src/router/AppRouter.jsx`. Las pantallas que requieren sesión van dentro de `<PrivateRoute />` y `<AppLayout />`; las de administración, además, dentro de `<AdminRoute />` (bajo `/admin/*`). Las de acceso van dentro de `<PublicRoute />`.
+- Las rutas se declaran en `src/app/routes/<área>Routes.jsx` y `src/app/router.jsx` las ensambla con `createBrowserRouter`. Las pantallas que requieren sesión van dentro de `<PrivateRoute />` y `<MainLayout />`; las de administración, además, dentro de `<AdminRoute />` (bajo `/admin/*`), y las que son solo de consumidores, dentro de `<ConsumerRoute />`. Las de acceso van dentro de `<PublicRoute />` y `<AuthLayout />`.
+- Cada página se importa con `React.lazy`. El `<Suspense>` lo ponen los layouts alrededor de `<Outlet />`.
+- Los errores al renderizar o descargar una página los muestra `RouteError` (`errorElement`).
+- Tras iniciar sesión navega `PublicRoute`: vuelve a la ruta que pidió `PrivateRoute`, con sus filtros, o al inicio. El formulario no navega.
 - `AdminRoute` solo oculta pantallas: la API vuelve a comprobar el rol y responde 403.
 - Para navegar se usan `<Link>` y `useNavigate`, nunca `<a href>` ni `window.location`.
 
+### Cargar datos antes de renderizar
+
+Las pantallas nuevas cargan sus datos en el `loader` de la ruta, no en un `useEffect`:
+
+```
+Lectura:    ruta → loader → Service → httpClient → API;  componente → hook (useLoaderResource)
+Escritura:  componente → hook (useApi, immediate: false) → Service → httpClient → API
+```
+
+```js
+// src/app/loaders/adminLoaders.js
+export const plansAdminLoader = withRole(ROLES.ADMINISTRATOR, ({ request }) =>
+  PlansService.getPlans({}, request.signal)
+);
+```
+
+- Los loaders corren **antes** que `PrivateRoute`: los que necesitan sesión se envuelven siempre con `withSession` o `withRole`.
+- Se pasa `request.signal` al service, y las peticiones independientes van en `Promise.all`.
+- El componente no usa `useLoaderData`: lo hace el hook del dominio con `useLoaderResource`, que también da `reload`.
+- Los filtros y la página de un listado van en la URL: `useQueryFilters` en el componente y `readRequestFilters` en el loader, con los mismos valores por defecto.
+- Un 404 esperado (sin suscripción, sin valoración) se convierte en `null` con `nullIfNotFound`.
+- Los errores 400 se muestran traducidos con `apiFieldErrors`; los textos están en `constants/apiMessages.js`.
+- `UsersPage` es anterior a esta regla y carga con `useUsers`.
+
 ## 8. Estilos
 
-- El tema está en `src/index.css` como variables CSS (`--ms-bg`, `--ms-primary`, `--ms-accent`, `--ms-surface`…): estética oscura de cine, rojo para la acción principal y dorado como acento. Se usan las variables, no colores escritos a mano.
+- El tema está en `src/assets/styles/index.css` como variables CSS (`--ms-bg`, `--ms-primary`, `--ms-accent`, `--ms-surface`…): estética oscura de cine, rojo para la acción principal y dorado como acento. Se usan las variables, no colores escritos a mano.
 - Los selectores de cada componente llevan su prefijo de clase. No se declaran estilos globales por etiqueta (`h1`, `button`, `input`, `a`) en el CSS de un componente.
 
 ## 9. Componentes
 
-- Componentes funcionales con **export con nombre**: `export const MoviesList = () => { ... }`. Es la forma más usada en el proyecto.
-- Nombre del archivo y del componente en PascalCase. La carpeta va en camelCase (`components/movies/MoviesList.jsx`).
-- CSS junto al componente (`MoviesList.css`), con clases en kebab-case con el prefijo del componente (`movies-list-container`), igual que `UsersAdmin.css`.
+- Componentes funcionales con **export con nombre**: `export const MoviesList = () => { ... }`. Las páginas son la excepción: usan `export default`, que es lo que necesita `React.lazy`.
+- Los `.jsx` solo pintan. Estado, efectos y envíos van en un hook (`useLoginForm`, `useUsersAdmin`).
+- Props desestructuradas y con valor por defecto cuando son opcionales. Máximo orientativo: 150 líneas por componente.
+- Nombre del archivo y del componente en PascalCase.
+- CSS junto al componente, con clases en kebab-case y el prefijo del componente (`users-table-email`). Los de `src/components` usan el prefijo `ui-`.
+- Antes de crear un botón, campo, diálogo, aviso o paginación, se usan los de `src/components`.
+- La primera línea de cada `.js` y `.jsx` es un comentario con su ruta (`// src/...`).
 - Cada pantalla que carga datos pinta tres estados: carga, error y datos (y vacío cuando aplique).
 - Las rutas de import respetan mayúsculas y minúsculas del nombre del archivo.
 

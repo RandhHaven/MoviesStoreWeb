@@ -1,3 +1,4 @@
+// src/hooks/useDebouncedValue.js
 import { useEffect, useState } from 'react';
 
 // Devuelve el valor cuando deja de cambiar durante `delay` ms (por ejemplo, al escribir en un buscador).

@@ -1,0 +1,16 @@
+.ui-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ui-pagination-summary {
+  color: var(--ms-text-muted);
+  font-size: 13px;
+}
+
+.ui-pagination-buttons {
+  display: flex;
+  gap: 8px;
+}

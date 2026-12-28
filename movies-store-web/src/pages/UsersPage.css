@@ -1,0 +1,20 @@
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.users-page-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ms-text);
+}
+
+.users-page-subtitle {
+  margin: 0;
+  max-width: 720px;
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}

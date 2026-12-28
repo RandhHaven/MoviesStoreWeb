@@ -1,0 +1,19 @@
+.user-status-dialog-account {
+  margin: 6px 0 0;
+  color: var(--ms-accent);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.user-status-dialog-description {
+  margin: 12px 0 20px;
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.user-status-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
