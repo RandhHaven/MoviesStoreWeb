@@ -9,6 +9,7 @@ export const API_MESSAGES = {
   'A kids profile cannot have an age rating above Plus7.': 'Un perfil infantil admite hasta +7.',
   // Contenido
   "The content is not available for the profile's age rating.": 'Este título no está disponible para tu perfil.',
+  'A series is played by episode (EpisodeId).': 'Las series se ven por episodio: elige uno desde su detalle.',
   // Pagos y suscripción
   'The payment method does not exist.': 'El medio de pago no existe.',
   'The bank does not exist or is not active.': 'El banco no está disponible.',

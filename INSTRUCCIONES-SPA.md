@@ -121,6 +121,7 @@ export default class MoviesService {
 | `MediaAssetsService` | `api/catalog/media-assets` | `GET` (por propietario), `POST`, `DELETE {id}` |
 | `PromotionsService` | `api/promotions` | `GET` paginado, `GET {id}`, `GET valid`, `GET valid/by-sale`, `POST`, `PUT {id}`, `PUT {id}/validity`, `DELETE {id}` |
 | `BanksService` | `api/configuration/banks` | `GET`, `POST`, `PUT {id}` |
+| `PlaybackService` | `api/profiles/{id}/playback` | `GET ?contentId=` o `?episodeId=`; también descarga el archivo de subtítulos |
 | `PlansService` | `api/commerce/plans` | `GET`, `GET {id}` (públicos), `GET {id}/quote` |
 | `SubscriptionsService` | `api/commerce/subscriptions` | `GET me`, `POST`, `POST me/renew`, `POST me/cancel` |
 | `PaymentsService` | `api/commerce/payments` | `GET me` paginado |

@@ -1,12 +1,17 @@
 // src/features/catalog/components/EpisodesSection.jsx
+import { ButtonLink } from '@/components/ButtonLink';
 import { Select } from '@/components/Input';
 import { Poster } from '@/components/Poster';
+import { watchEpisodePath } from '@/utils/watchPath';
 import { useSeasons } from '../hooks/useSeasons';
 import { seasonLabel } from '../utils/contentRules';
 import './EpisodesSection.css';
 
-/** Episodios de la temporada elegida. Con una sola temporada no hay selector. */
-export const EpisodesSection = ({ seasons = [] }) => {
+/**
+ * Episodios de la temporada elegida. Con una sola temporada no hay selector.
+ * @param {{ seasons?: object[], canWatch?: boolean }} props canWatch: muestra ▶ en cada episodio
+ */
+export const EpisodesSection = ({ seasons = [], canWatch = false }) => {
   const { season, seasonOptions, handleSeasonChange } = useSeasons(seasons);
   const episodes = season?.episodes ?? [];
 
@@ -36,6 +41,11 @@ export const EpisodesSection = ({ seasons = [] }) => {
                 {synopsis && <p className="episodes-synopsis">{synopsis}</p>}
               </div>
               <span className="episodes-duration">{durationMinutes} min</span>
+              {canWatch && (
+                <ButtonLink to={watchEpisodePath(id)} size="small" label={`Ver ${number}. ${title}`}>
+                  ▶
+                </ButtonLink>
+              )}
             </li>
           ))}
         </ol>

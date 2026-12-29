@@ -1,5 +1,6 @@
 // src/features/playback/utils/progressCard.js
 import { contentPath } from '@/utils/contentPath';
+import { watchEpisodePath, watchMoviePath } from '@/utils/watchPath';
 
 const percentOf = ({ positionSeconds, durationSeconds }) =>
   durationSeconds > 0 ? Math.min(100, Math.round((positionSeconds / durationSeconds) * 100)) : 0;
@@ -7,10 +8,13 @@ const percentOf = ({ positionSeconds, durationSeconds }) =>
 const episodeCode = ({ episodeId, seasonNumber, episodeNumber }) =>
   episodeId ? `T${seasonNumber}:E${episodeNumber}` : '';
 
-/** WatchProgressDto -> props de ContentCard. Lleva al detalle hasta que exista el reproductor (W6). */
+const watchPathOf = ({ contentId, episodeId }) =>
+  episodeId ? watchEpisodePath(episodeId) : watchMoviePath(contentId);
+
+/** WatchProgressDto -> props de ContentCard. Abre el reproductor, que retoma donde se dejó. */
 export const toProgressCard = (progress) => ({
   id: progress.contentId,
-  to: contentPath(progress.contentType, progress.contentId),
+  to: watchPathOf(progress),
   title: progress.title,
   posterUrl: progress.posterUrl,
   caption: episodeCode(progress),
@@ -21,6 +25,7 @@ export const toProgressCard = (progress) => ({
 export const toHistoryItem = (progress) => ({
   id: progress.episodeId ?? progress.contentId,
   to: contentPath(progress.contentType, progress.contentId),
+  watchTo: watchPathOf(progress),
   title: progress.title,
   posterUrl: progress.posterUrl,
   episode: [episodeCode(progress), progress.episodeTitle].filter(Boolean).join(' '),

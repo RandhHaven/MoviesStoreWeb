@@ -25,7 +25,7 @@ const SeriesPage = () => {
           <WatchlistButton contentId={content.id} initialInList={personal.inWatchlist} />
         )
       }
-      episodes={<EpisodesSection seasons={content.seasons} />}
+      episodes={<EpisodesSection seasons={content.seasons} canWatch={personal !== null} />}
     >
       <ReviewsSection
         contentId={content.id}

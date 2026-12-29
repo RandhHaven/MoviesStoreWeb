@@ -47,7 +47,7 @@ const parseBody = async (response) => {
   return text || null;
 };
 
-const request = async (method, path, { body, params, signal, auth = true } = {}) => {
+const request = async (method, path, { body, params, signal, auth = true, keepalive } = {}) => {
   const headers = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
@@ -59,6 +59,8 @@ const request = async (method, path, { body, params, signal, auth = true } = {})
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
     signal,
+    // La petición termina aunque se cierre la página.
+    keepalive,
   });
 
   const data = await parseBody(response);

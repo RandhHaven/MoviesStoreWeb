@@ -235,7 +235,9 @@ Sin suscripción vigente
 - Retoma donde se dejó. Si el título ya estaba visto, empieza desde el principio (RN-11).
 - El progreso se guarda solo. Al llegar al 90 % queda como visto (RN-08).
 - Ofrece las calidades que incluye el plan.
-- Al terminar un episodio vuelve a la serie. No pasa solo al siguiente.
+- Al terminar un episodio vuelve a la serie, y una película, a su detalle. No pasa solo al siguiente.
+- La barra se oculta a los 3 segundos sin actividad. Un clic en el video o la barra espaciadora pausan y reanudan.
+- Si el título no tiene video, o el plan no incluye sus calidades, se avisa.
 
 ### P-07. Mi lista
 
@@ -265,7 +267,7 @@ Sin suscripción vigente
 ```
 
 - Es de consulta: la API no permite borrar entradas.
-- Cada fila abre el detalle del título. El botón ▶ se agrega con el reproductor (P-06).
+- Cada fila abre el detalle del título y ▶ lo reproduce (P-06).
 
 ### P-09. Planes
 

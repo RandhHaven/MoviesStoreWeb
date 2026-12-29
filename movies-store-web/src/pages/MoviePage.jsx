@@ -1,10 +1,12 @@
 // src/pages/MoviePage.jsx
+import { ButtonLink } from '@/components/ButtonLink';
 import { ContentDetail } from '@/features/catalog/components/ContentDetail';
 import { useContentDetail } from '@/features/catalog/hooks/useContentDetail';
 import { movieFacts } from '@/features/catalog/utils/contentRules';
 import { RatingSummary } from '@/features/ratings/components/RatingSummary';
 import { ReviewsSection } from '@/features/ratings/components/ReviewsSection';
 import { WatchlistButton } from '@/features/watchlist/components/WatchlistButton';
+import { watchMoviePath } from '@/utils/watchPath';
 
 const MoviePage = () => {
   const { content, summary, reviews, available, personal, reload } = useContentDetail();
@@ -20,8 +22,15 @@ const MoviePage = () => {
       restricted={!available}
       rating={<RatingSummary summary={summary} />}
       actions={
-        personal?.inWatchlist !== undefined && (
-          <WatchlistButton contentId={content.id} initialInList={personal.inWatchlist} />
+        personal && (
+          <>
+            <ButtonLink to={watchMoviePath(content.id)} variant="primary">
+              ▶ Ver
+            </ButtonLink>
+            {personal.inWatchlist !== undefined && (
+              <WatchlistButton contentId={content.id} initialInList={personal.inWatchlist} />
+            )}
+          </>
         )
       }
     >
