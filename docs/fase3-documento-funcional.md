@@ -265,6 +265,7 @@ Sin suscripción vigente
 ```
 
 - Es de consulta: la API no permite borrar entradas.
+- Cada fila abre el detalle del título. El botón ▶ se agrega con el reproductor (P-06).
 
 ### P-09. Planes
 

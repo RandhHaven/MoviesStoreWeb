@@ -67,8 +67,9 @@
   background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* En celular la inicial del avatar alcanza: el nombre dejaría sin lugar a la navegación. */
 @media (max-width: 480px) {
   .profile-menu-name {
-    max-width: 90px;
+    display: none;
   }
 }

@@ -1,0 +1,92 @@
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list > li {
+  border-top: 1px solid var(--ms-border);
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 150px 90px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  border-radius: var(--ms-radius-sm);
+  color: var(--ms-text);
+  text-decoration: none;
+}
+
+.history-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.history-item:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: -2px;
+}
+
+.history-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.history-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.history-episode,
+.history-status,
+.history-date {
+  color: var(--ms-text-muted);
+  font-size: 13px;
+}
+
+.history-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-progress {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.history-progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--ms-primary);
+}
+
+.history-date {
+  text-align: right;
+}
+
+/* En celular el estado y la fecha bajan a una segunda línea, al lado del póster. */
+@media (max-width: 640px) {
+  .history-item {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .history-poster {
+    grid-row: span 2;
+  }
+
+  .history-text {
+    grid-column: 2 / -1;
+  }
+
+  .history-progress {
+    max-width: 120px;
+  }
+}

@@ -1,0 +1,34 @@
+.plans-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.plans-page-title,
+.plans-page-note {
+  margin: 0;
+  text-align: center;
+}
+
+.plans-page-title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.plans-page-note {
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.plans-page-note a {
+  color: var(--ms-accent);
+  font-weight: 600;
+}
+
+.plans-page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+  justify-content: center;
+  gap: 20px;
+}

@@ -59,6 +59,7 @@
 }
 
 .app-nav-link {
+  white-space: nowrap;
   padding: 8px 12px;
   border-radius: var(--ms-radius-sm);
   color: var(--ms-text-muted);

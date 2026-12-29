@@ -1,0 +1,12 @@
+.subscription-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--ms-accent);
+  border-radius: var(--ms-radius-sm);
+  background-color: rgba(245, 197, 24, 0.1);
+  font-size: 14px;
+}

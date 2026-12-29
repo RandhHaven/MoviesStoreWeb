@@ -12,6 +12,7 @@ export const ConfirmDialog = ({
   title = '',
   text = '',
   confirmLabel = 'Confirmar',
+  cancelLabel = 'Cancelar',
   loadingLabel = 'Guardando...',
   danger = false,
   loading = false,
@@ -24,7 +25,7 @@ export const ConfirmDialog = ({
     {error && <Alert>{error}</Alert>}
     <ModalActions>
       <Button onClick={onClose} disabled={loading} autoFocus>
-        Cancelar
+        {cancelLabel}
       </Button>
       <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} disabled={loading}>
         {loading ? loadingLabel : confirmLabel}

@@ -1,0 +1,43 @@
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  background-color: var(--ms-surface-strong);
+}
+
+.plan-card-current {
+  border-color: var(--ms-accent);
+}
+
+.plan-card-name,
+.plan-card-price,
+.plan-card-description {
+  margin: 0;
+}
+
+.plan-card-name {
+  font-size: 20px;
+}
+
+.plan-card-price,
+.plan-card-description {
+  color: var(--ms-text-muted);
+  font-size: 14px;
+}
+
+.plan-card-price strong {
+  color: var(--ms-text);
+  font-size: 24px;
+}
+
+.plan-card-features {
+  flex: 1;
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+}

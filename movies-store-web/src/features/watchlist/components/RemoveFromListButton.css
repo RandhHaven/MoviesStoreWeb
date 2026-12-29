@@ -1,0 +1,27 @@
+.remove-from-list-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ms-border);
+  border-radius: 50%;
+  background-color: rgba(11, 11, 16, 0.85);
+  color: var(--ms-text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove-from-list-button:hover:not(:disabled) {
+  border-color: var(--ms-primary);
+  background-color: var(--ms-primary);
+}
+
+.remove-from-list-button:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.remove-from-list-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

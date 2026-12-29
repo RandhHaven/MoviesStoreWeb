@@ -9,6 +9,8 @@ export const useHorizontalScroll = () => {
   const [state, setState] = useState(NO_SCROLL);
 
   const update = useCallback(() => {
+    // Al salir de la pantalla React suelta la fila antes de desconectar el observador.
+    if (!ref.current) return;
     const { scrollLeft, clientWidth, scrollWidth } = ref.current;
     // Un píxel de margen: con zoom el navegador da posiciones fraccionarias.
     const next = { canGoBack: scrollLeft > 1, canGoForward: scrollLeft + clientWidth < scrollWidth - 1 };

@@ -1,5 +1,5 @@
 // src/features/auth/components/RegisterForm.jsx
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LockIcon, MailIcon } from '@/components/Icons';
 import { useRegisterForm } from '../hooks/useRegisterForm';
 import { PASSWORD_MIN_LENGTH } from '../utils/validateRegister';
@@ -8,6 +8,8 @@ import { AuthForm } from './AuthForm';
 import { PasswordToggle } from './PasswordToggle';
 
 export const RegisterForm = () => {
+  // Conserva el destino que pidió PrivateRoute al pasar a la otra pantalla.
+  const { state } = useLocation();
   const { values, fieldErrors, messages, loading, showPassword, togglePassword, handleChange, handleSubmit } =
     useRegisterForm();
 
@@ -26,7 +28,7 @@ export const RegisterForm = () => {
       footer={
         <>
           <span>¿Ya tienes cuenta?</span>
-          <Link to="/login" className="auth-link">
+          <Link to="/login" state={state} className="auth-link">
             Inicia sesión
           </Link>
         </>

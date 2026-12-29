@@ -1,9 +1,9 @@
 // src/features/catalog/components/ContentDetail.jsx
 import { Alert } from '@/components/Alert';
 import { ButtonLink } from '@/components/ButtonLink';
+import { Poster } from '@/components/Poster';
 import { trailerUrlOf } from '../utils/contentRules';
 import { CreditsList } from './CreditsList';
-import { Poster } from './Poster';
 import './ContentDetail.css';
 
 /**

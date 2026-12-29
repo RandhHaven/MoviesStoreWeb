@@ -4,6 +4,13 @@ import { usePopover } from '@/hooks/usePopover';
 import { ProfileAvatar } from './ProfileAvatar';
 import './ProfileMenu.css';
 
+const LINKS = [
+  { to: '/profiles', label: 'Cambiar de perfil' },
+  { to: '/history', label: 'Historial' },
+  { to: '/account/subscription', label: 'Mi suscripción' },
+  { to: '/account/payments', label: 'Mis pagos' },
+];
+
 /** Menú del perfil activo en la barra superior. */
 export const ProfileMenu = ({ profile, onLogout }) => {
   const { open, toggle, close, containerRef } = usePopover();
@@ -24,9 +31,11 @@ export const ProfileMenu = ({ profile, onLogout }) => {
 
       {open && (
         <div className="profile-menu-panel">
-          <Link to="/profiles" className="profile-menu-item" onClick={close}>
-            Cambiar de perfil
-          </Link>
+          {LINKS.map(({ to, label }) => (
+            <Link key={to} to={to} className="profile-menu-item" onClick={close}>
+              {label}
+            </Link>
+          ))}
           <button type="button" className="profile-menu-item" onClick={onLogout}>
             Cerrar sesión
           </button>

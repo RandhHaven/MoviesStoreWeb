@@ -18,7 +18,7 @@ movies-store-web/src/
 │   ├── App.jsx                # AuthProvider + RouterProvider
 │   ├── router.jsx             # Ensambla guardas, layouts y rutas (createBrowserRouter, errorElement)
 │   ├── routes/                # <área>Routes.jsx: rutas y páginas (React.lazy) de cada área
-│   └── loaders/               # withSession, withRole y <área>Loaders.js: datos de cada pantalla
+│   └── loaders/               # withSession, withRole, withOptionalSession y <área>Loaders.js: datos de cada pantalla
 ├── api/
 │   ├── httpClient.js          # Único punto que llama a fetch (URL base, headers, token, errores)
 │   ├── tokenStorage.js        # Guarda el JWT en sessionStorage y lee sus claims
@@ -121,6 +121,10 @@ export default class MoviesService {
 | `MediaAssetsService` | `api/catalog/media-assets` | `GET` (por propietario), `POST`, `DELETE {id}` |
 | `PromotionsService` | `api/promotions` | `GET` paginado, `GET {id}`, `GET valid`, `GET valid/by-sale`, `POST`, `PUT {id}`, `PUT {id}/validity`, `DELETE {id}` |
 | `BanksService` | `api/configuration/banks` | `GET`, `POST`, `PUT {id}` |
+| `PlansService` | `api/commerce/plans` | `GET`, `GET {id}` (públicos), `GET {id}/quote` |
+| `SubscriptionsService` | `api/commerce/subscriptions` | `GET me`, `POST`, `POST me/renew`, `POST me/cancel` |
+| `PaymentsService` | `api/commerce/payments` | `GET me` paginado |
+| `PaymentMethodsService` | `api/configuration/payment-methods` | `GET` |
 | `CountriesService` | `api/configuration/countries` | `GET`, `POST` |
 
 Notas de la API:
@@ -219,7 +223,7 @@ export const plansAdminLoader = withRole(ROLES.ADMINISTRATOR, ({ request }) =>
 );
 ```
 
-- Los loaders corren **antes** que `PrivateRoute`: los que necesitan sesión se envuelven siempre con `withSession` o `withRole`. Si trabajan sobre un perfil, con `withProfile`; inicio, catálogo y detalle, con `withCatalogAccess`.
+- Los loaders corren **antes** que `PrivateRoute`: los que necesitan sesión se envuelven siempre con `withSession` o `withRole`. Si trabajan sobre un perfil, con `withProfile`; inicio, catálogo y detalle, con `withCatalogAccess`. Una pantalla pública que muestra algo más con sesión usa `withOptionalSession`.
 - Se pasa `request.signal` al service, y las peticiones independientes van en `Promise.all`.
 - El componente no usa `useLoaderData`: lo hace el hook del dominio con `useLoaderResource`, que también da `reload`.
 - Los filtros y la página de un listado van en la URL: `useQueryFilters` en el componente y `readRequestFilters` en el loader, con los mismos valores por defecto.

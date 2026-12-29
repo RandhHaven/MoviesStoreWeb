@@ -1,5 +1,5 @@
 // src/features/auth/components/LoginForm.jsx
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LockIcon, MailIcon } from '@/components/Icons';
 import { useLoginForm } from '../hooks/useLoginForm';
 import { AuthField } from './AuthField';
@@ -7,6 +7,8 @@ import { AuthForm } from './AuthForm';
 import { PasswordToggle } from './PasswordToggle';
 
 export const LoginForm = () => {
+  // Conserva el destino que pidió PrivateRoute al pasar a la otra pantalla.
+  const { state } = useLocation();
   const { values, messages, loading, canSubmit, showPassword, togglePassword, handleChange, handleSubmit } =
     useLoginForm();
 
@@ -22,7 +24,7 @@ export const LoginForm = () => {
       footer={
         <>
           <span>¿Primera vez en MoviesStore?</span>
-          <Link to="/register" className="auth-link">
+          <Link to="/register" state={state} className="auth-link">
             Crea tu cuenta
           </Link>
         </>

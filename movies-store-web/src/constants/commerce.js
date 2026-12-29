@@ -25,4 +25,12 @@ export const BILLING_PERIOD_LABELS = {
   12: '12 meses',
 };
 
+// Cuotas que se ofrecen al pagar. Si el medio no las admite, lo avisa la cotización.
+export const DUES_LABELS = {
+  1: '1 cuota',
+  3: '3 cuotas',
+  6: '6 cuotas',
+  12: '12 cuotas',
+};
+
 export const PLAN_MAX_PROFILES = 5;

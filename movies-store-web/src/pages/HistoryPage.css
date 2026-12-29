@@ -1,0 +1,17 @@
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.history-page-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.history-page-link {
+  color: var(--ms-accent);
+  font-size: 14px;
+  font-weight: 600;
+}

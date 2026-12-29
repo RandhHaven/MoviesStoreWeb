@@ -28,6 +28,23 @@ export const withSession = (loader) => async (args) => {
 };
 
 /**
+ * Loader de una pantalla pública que muestra algo más con sesión: user es null para el visitante.
+ * Si la sesión ya no sirve, se carga como visitante.
+ */
+export const withOptionalSession = (loader) => async (args) => {
+  const token = tokenStorage.get();
+  const user = getUserFromToken(token);
+  if (token && !user) notifyUnauthorized();
+
+  try {
+    return await loader({ ...args, user });
+  } catch (error) {
+    if (!user || error.status !== 401) throw error;
+    return loader({ ...args, user: null });
+  }
+};
+
+/**
  * Como withSession, y además exige un rol. Sin él se vuelve al inicio, igual que AdminRoute y ConsumerRoute.
  * @param {string} role valor de ROLES
  */

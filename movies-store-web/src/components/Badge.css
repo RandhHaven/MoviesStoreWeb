@@ -1,0 +1,28 @@
+.ui-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ui-badge-success {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #5fdc95;
+}
+
+.ui-badge-danger {
+  background-color: var(--ms-danger-bg);
+  color: var(--ms-danger-text);
+}
+
+.ui-badge-accent {
+  background-color: rgba(245, 197, 24, 0.15);
+  color: var(--ms-accent);
+}
+
+.ui-badge-muted {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--ms-text-muted);
+}

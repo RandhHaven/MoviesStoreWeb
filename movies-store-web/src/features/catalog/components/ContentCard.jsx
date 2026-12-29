@@ -1,7 +1,7 @@
 // src/features/catalog/components/ContentCard.jsx
 import { Link } from 'react-router-dom';
+import { Poster } from '@/components/Poster';
 import { AGE_RATING_LABELS } from '@/constants/catalog';
-import { Poster } from './Poster';
 import './ContentCard.css';
 
 /**

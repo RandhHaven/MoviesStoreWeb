@@ -1,8 +1,8 @@
 // src/features/catalog/components/EpisodesSection.jsx
 import { Select } from '@/components/Input';
+import { Poster } from '@/components/Poster';
 import { useSeasons } from '../hooks/useSeasons';
 import { seasonLabel } from '../utils/contentRules';
-import { Poster } from './Poster';
 import './EpisodesSection.css';
 
 /** Episodios de la temporada elegida. Con una sola temporada no hay selector. */

@@ -1,0 +1,31 @@
+.my-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.my-list-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.my-list-page-title {
+  margin: 0;
+  outline: none;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.my-list-page-count {
+  color: var(--ms-text-muted);
+  font-size: 14px;
+}
+
+.my-list-page-link {
+  color: var(--ms-accent);
+  font-size: 14px;
+  font-weight: 600;
+}

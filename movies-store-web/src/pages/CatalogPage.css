@@ -10,27 +10,8 @@
   font-weight: 700;
 }
 
-.catalog-page-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 24px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.catalog-page-grid > li {
-  min-width: 0;
-}
-
 .catalog-page-note {
   margin: 0;
   color: var(--ms-text-muted);
   font-size: 13px;
-}
-
-@media (max-width: 480px) {
-  .catalog-page-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

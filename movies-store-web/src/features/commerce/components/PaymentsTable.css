@@ -1,0 +1,54 @@
+.payments-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  background-color: var(--ms-surface-strong);
+}
+
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.payments-table th,
+.payments-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ms-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.payments-table th {
+  color: var(--ms-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.payments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.payments-table-action {
+  width: 1%;
+}
+
+.payments-table-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  white-space: normal;
+}
+
+.payments-table-details dt {
+  color: var(--ms-text-muted);
+  font-size: 12px;
+}
+
+.payments-table-details dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}

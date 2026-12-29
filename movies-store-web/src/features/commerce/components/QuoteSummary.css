@@ -1,0 +1,41 @@
+.quote-summary-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.quote-summary-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.quote-summary-list dt {
+  color: var(--ms-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.quote-summary-list dd {
+  margin: 0;
+  text-align: right;
+}
+
+.quote-summary-list .quote-summary-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--ms-border);
+  color: var(--ms-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* La línea del total es continua: tapa el espacio entre las dos columnas. */
+.quote-summary-list dt.quote-summary-total {
+  margin-right: -16px;
+}
+
+.quote-summary-note {
+  margin: 12px 0 0;
+  color: var(--ms-text-muted);
+  font-size: 13px;
+}

@@ -11,7 +11,8 @@ import { MainLayout } from '@/layouts/MainLayout';
 import { adminRoutes } from './routes/adminRoutes';
 import { authRoutes } from './routes/authRoutes';
 import { catalogRoutes } from './routes/catalogRoutes';
-import { fullScreenRoutes } from './routes/consumptionRoutes';
+import { accountRoutes, plansRoutes } from './routes/commerceRoutes';
+import { consumptionRoutes, fullScreenRoutes } from './routes/consumptionRoutes';
 
 // Solo ensambla guardas y layouts: cada área define sus páginas en ./routes y sus datos en ./loaders.
 export const router = createBrowserRouter([
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
         children: [{ element: <AuthLayout />, children: authRoutes }],
       },
       {
+        element: <MainLayout />,
+        children: [{ errorElement: <RouteError />, children: plansRoutes }],
+      },
+      {
         element: <PrivateRoute />,
         children: [
           {
@@ -31,7 +36,11 @@ export const router = createBrowserRouter([
               {
                 // Un error en una página se muestra dentro del layout: la navegación sigue disponible.
                 errorElement: <RouteError />,
-                children: [...catalogRoutes, { element: <AdminRoute />, children: adminRoutes }],
+                children: [
+                  ...catalogRoutes,
+                  { element: <ConsumerRoute />, children: [...consumptionRoutes, ...accountRoutes] },
+                  { element: <AdminRoute />, children: adminRoutes },
+                ],
               },
             ],
           },

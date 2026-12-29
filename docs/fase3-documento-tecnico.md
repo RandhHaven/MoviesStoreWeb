@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.4 (pasos W1 a W3 implementados; W4 a W7, propuesta) |
+| Versión | 1.6 (pasos W1 a W5 implementados; W6 y W7, propuesta) |
 | Fecha | 28/12/2026 |
 | API de referencia | MoviesStoreApi `2f880ab`, Fase 3 completa |
 | Base de la web | MoviesStoreWeb `20784c1` más la reestructuración por features del 28/12/2026 |
@@ -10,7 +10,7 @@
 
 ## 1. Qué cambió en la API
 
-La Fase 3 de la API agrega dos áreas, consumo y comercio, más un endpoint de configuración. La web no usa todavía ninguno de estos endpoints, y tampoco los del catálogo.
+La Fase 3 de la API agrega dos áreas, consumo y comercio, más un endpoint de configuración. Al empezar esta fase la web no usaba ninguno de estos endpoints, ni los del catálogo; el avance está en la sección 10.
 
 | Recurso | Endpoints | Acceso |
 |---|---|---|
@@ -73,8 +73,9 @@ La solución es envolver los loaders y conservar los guardas actuales:
 
 - `withSession(loader)`: sin sesión devuelve `null` sin llamar a la API, y `PrivateRoute` redirige a `/login` recordando el destino. Si el token venció con la aplicación abierta, avisa a `AuthProvider` para que cierre la sesión.
 - `withRole(role, loader)`: además exige el rol; si falta, vuelve al inicio.
+- `withOptionalSession(loader)`: para `/plans`, que es pública. El loader recibe `user: null` si no hay sesión o si dejó de servir.
 
-Ambos están en [withSession.js](../movies-store-web/src/app/loaders/withSession.js). [withProfile.js](../movies-store-web/src/app/loaders/withProfile.js) agrega la guarda del perfil:
+Están en [withSession.js](../movies-store-web/src/app/loaders/withSession.js). [withProfile.js](../movies-store-web/src/app/loaders/withProfile.js) agrega la guarda del perfil:
 
 - `withProfile(loader)`: solo consumidores y con perfil elegido; sin él se va a `/profiles`. El loader recibe `profile`.
 
@@ -265,17 +266,20 @@ export const useToggleWatchlist = (contentId, initialInList) => {
 
 ## 6. Componentes compartidos y archivos modificados
 
-**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`, `Checkbox`, `ButtonLink` (enlace externo).
+**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`, `Checkbox`, `ButtonLink` (enlace interno o externo), `Poster`, `Badge`.
 
 **Componentes nuevos sin ruta**
 
 | Componente | Uso |
 |---|---|
-| `features/catalog/components/` (**implementado**): `ContentCard`, `ContentRow`, `CatalogFilters`, `ContentDetail`, `CreditsList`, `EpisodesSection`, `Poster` | Tarjeta de póster, fila horizontal, filtros, y detalle con reparto y episodios |
+| `features/catalog/components/` (**implementado**): `ContentCard`, `ContentRow`, `ContentGrid`, `CatalogFilters`, `ContentDetail`, `CreditsList`, `EpisodesSection` | Tarjeta de póster, fila horizontal, cuadrícula, filtros, y detalle con reparto y episodios |
 | `features/watchlist/components/WatchlistButton` (**implementado**) | Agregar o quitar de *Mi lista* |
+| `features/watchlist/components/RemoveFromListButton` (**implementado**) | Quitar un título desde la pantalla *Mi lista* |
+| `features/playback/components/HistoryList` (**implementado**) | Filas del historial |
 | `features/ratings/components/` (**implementado**): `ReviewsSection`, `ReviewsList`, `RatingDialog`, `DeleteRatingDialog`, `RatingInput`, `RatingStars`, `RatingSummary` | Valorar y leer reseñas |
 | `features/profiles/components/` (**implementado**): `ProfileCard`, `AddProfileCard`, `ProfileAvatar`, `ProfileFormDialog`, `DeleteProfileDialog`, `ProfileMenu` | Selector, alta, edición y borrado de perfiles, y menú de la barra |
-| `features/commerce/components/`: `PlanFormDialog`, `QuoteSummary` | Alta y edición de plan, desglose del precio |
+| `features/commerce/components/` (**implementado**): `PlanCard`, `PaymentFields`, `QuoteSummary`, `UncertainPaymentAlert`, `SubscriptionCard`, `CancelSubscriptionDialog`, `SubscriptionNotice`, `PaymentsTable` | Planes, pago, suscripción propia, aviso de Inicio y pagos |
+| `features/commerce/components/PlanFormDialog` | Alta y edición de plan (W7) |
 | `layouts/AdminNav` | Pestañas de administración |
 
 **Archivos existentes que cambian**
@@ -336,7 +340,8 @@ La API responde los mensajes en inglés, así que se traducen en un solo lugar. 
 **Pagos**
 
 - El botón se deshabilita mientras se procesa. En la API, dos renovaciones simultáneas cobran y suman dos períodos, y dos altas simultáneas pueden dejar un pago aprobado sin suscripción.
-- No se reintenta un pago de forma automática. Si se corta la conexión, se recarga la suscripción antes de permitir otro intento.
+- No se reintenta un pago de forma automática. Si no hay respuesta o el servidor falla, `usePayPlan` bloquea el formulario hasta que el usuario pulse Comprobar: si la suscripción cambió, el pago se hizo; si no, permite otro intento. Una guarda con `useRef` frena además dos envíos en el mismo instante.
+- `usePlanQuote` solo entrega una cotización de los datos elegidos en ese momento, así que el importe del botón nunca es el de la elección anterior.
 - La web no pide ni guarda datos de tarjetas. La pasarela actual es simulada y aprueba todos los cobros.
 
 **Datos**
@@ -356,6 +361,7 @@ Ninguna impide empezar. Se indica cómo se resuelve hoy en el front.
 | 3 | No hay endpoint de categorías de producto | El formulario de planes no permite elegirla |
 | 4 | No informa qué cuotas admite cada medio | Se ofrecen 1, 3, 6 y 12, y la cotización avisa si no se permite |
 | 5 | No indica si un contenido está en *Mi lista* | Se carga la lista completa y se busca en ella |
+| 6 | El pago no recibe el total cotizado ni una clave de idempotencia | Si el precio o la promoción cambian entre la cotización y el pago, se cobra el valor nuevo. **Conviene que la API rechace un total distinto del mostrado y un cobro repetido** |
 
 ## 10. Plan de implementación
 
@@ -364,18 +370,16 @@ Ninguna impide empezar. Se indica cómo se resuelve hoy en el front.
 | W1 (**implementado**) | Rutas por área, guardas de loaders, constantes, filtros en la URL y componentes compartidos | — |
 | W2 (**implementado**) | Perfiles (P-01) y perfil activo | W1 |
 | W3 (**implementado**) | Inicio, catálogo y detalles (P-02 a P-05), con *Mi lista* y valoraciones | W2 |
-| W4 | *Mi lista* e historial (P-07, P-08) | W3 |
-| W5 | Planes, pago, suscripción y pagos (P-09 a P-12) | W1 |
+| W4 (**implementado**) | *Mi lista* e historial (P-07, P-08) | W3 |
+| W5 (**implementado**) | Planes, pago, suscripción y pagos (P-09 a P-12) | W1 |
 | W6 | Reproductor (P-06) | W3, W5 |
 | W7 | Administración (P-13 a P-15) | W1 |
 
-**Pendiente en las pantallas de W3, hasta que existan sus destinos:**
+**Pendiente en las pantallas de W3 y W4, hasta que existan sus destinos:**
 
 | Falta | Llega con |
 |---|---|
-| *Ver todo* en la fila *Mi lista* y enlace en la barra | W4 |
-| Aviso "No tienes una suscripción vigente" en Inicio | W5 |
-| Botón *Ver* en películas y episodios. *Seguir viendo* abre el detalle, no el reproductor | W6 |
+| Botón *Ver* en películas y episodios. *Seguir viendo* y el historial abren el detalle, no el reproductor | W6 |
 
 Cada paso termina con `npm run build` sin errores y una prueba manual contra la API local. El proyecto no tiene tests automáticos. No se hace commit ni push.
 

@@ -11,6 +11,7 @@ import RatingsService from '@/features/ratings/services/RatingsService';
 import WatchlistService from '@/features/watchlist/services/WatchlistService';
 import { nullIfNotFound } from '@/utils/nullIfNotFound';
 import { readRequestFilters } from '@/utils/queryFilters';
+import { getOptionalSubscription } from './commerceLoaders';
 import { optional } from './optional';
 import { withCatalogAccess } from './withProfile';
 
@@ -23,14 +24,22 @@ const getHomeContents = async (contentType, profile, signal) => {
 };
 
 export const homeLoader = withCatalogAccess(async ({ request: { signal }, profile }) => {
-  const [movies, series, continueWatching, watchlist] = await Promise.all([
+  const [movies, series, continueWatching, watchlist, subscription] = await Promise.all([
     getHomeContents(CONTENT_TYPE.MOVIE, profile, signal),
     getHomeContents(CONTENT_TYPE.SERIES, profile, signal),
     profile ? optional(WatchProgressService.getContinueWatching(profile.id, signal), EMPTY_LIST) : EMPTY_LIST,
     profile ? optional(WatchlistService.getWatchlist(profile.id, signal), EMPTY_LIST) : EMPTY_LIST,
+    profile ? getOptionalSubscription(signal) : undefined,
   ]);
 
-  return { movies, series, continueWatching: continueWatching.list, watchlist: watchlist.list };
+  return {
+    movies,
+    series,
+    continueWatching: continueWatching.list,
+    watchlist: watchlist.list,
+    // undefined: no se pudo saber, o es el administrador. En ese caso no se avisa.
+    needsSubscription: subscription !== undefined && !subscription?.isCurrent,
+  };
 });
 
 export const catalogLoader = withCatalogAccess(async ({ request, profile }) => {

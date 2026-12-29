@@ -1,4 +1,4 @@
-// src/features/catalog/components/Poster.jsx
+// src/components/Poster.jsx
 import { useState } from 'react';
 import { FilmIcon } from '@/components/Icons';
 import { classNames } from '@/utils/classNames';
@@ -12,11 +12,11 @@ export const Poster = ({ url = '', shape = 'portrait' }) => {
   const [failedUrl, setFailedUrl] = useState(null);
 
   return (
-    <span className={classNames('poster', `poster-${shape}`)} aria-hidden="true">
+    <span className={classNames('ui-poster', `ui-poster-${shape}`)} aria-hidden="true">
       {url && url !== failedUrl ? (
         <img src={url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedUrl(url)} />
       ) : (
-        <FilmIcon className="poster-icon" />
+        <FilmIcon className="ui-poster-icon" />
       )}
     </span>
   );

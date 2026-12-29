@@ -1,4 +1,4 @@
-.poster {
+.ui-poster {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8,21 +8,21 @@
   background: linear-gradient(160deg, #262633, var(--ms-surface-strong));
 }
 
-.poster-portrait {
+.ui-poster-portrait {
   aspect-ratio: 2 / 3;
 }
 
-.poster-landscape {
+.ui-poster-landscape {
   aspect-ratio: 16 / 9;
 }
 
-.poster img {
+.ui-poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.poster-icon {
+.ui-poster-icon {
   width: 32px;
   height: 32px;
   fill: var(--ms-text-muted);

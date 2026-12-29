@@ -1,0 +1,25 @@
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-grid > li {
+  position: relative;
+  min-width: 0;
+}
+
+.content-grid-action {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+@media (max-width: 480px) {
+  .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

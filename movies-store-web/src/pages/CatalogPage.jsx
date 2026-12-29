@@ -3,7 +3,7 @@ import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { Pagination } from '@/components/Pagination';
 import { CatalogFilters } from '@/features/catalog/components/CatalogFilters';
-import { ContentCard } from '@/features/catalog/components/ContentCard';
+import { ContentGrid } from '@/features/catalog/components/ContentGrid';
 import { useCatalog } from '@/features/catalog/hooks/useCatalog';
 import { toContentCard } from '@/features/catalog/utils/contentCard';
 import './CatalogPage.css';
@@ -29,13 +29,7 @@ const CatalogPage = () => {
           {hasFilters && <Button onClick={catalog.clearFilters}>Limpiar filtros</Button>}
         </EmptyState>
       ) : (
-        <ul className="catalog-page-grid">
-          {contents.map(toContentCard).map(({ id, ...card }) => (
-            <li key={id}>
-              <ContentCard {...card} />
-            </li>
-          ))}
-        </ul>
+        <ContentGrid cards={contents.map(toContentCard)} />
       )}
 
       {hiddenCount > 0 && (
