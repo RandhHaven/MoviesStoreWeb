@@ -8,4 +8,9 @@ export default class PaymentsService {
   static getMyPayments({ pageNumber = 1, pageSize = 10 } = {}, signal) {
     return get(`${RESOURCE}/me`, { params: { pageNumber, pageSize }, signal });
   }
+
+  // GET api/commerce/payments (solo administradores) -> PaginatedList<PaymentDto>. from y to: aaaa-mm-dd, incluidos
+  static getPayments({ status, from, to, accountId, pageNumber = 1, pageSize = 10 } = {}, signal) {
+    return get(RESOURCE, { params: { status, from, to, accountId, pageNumber, pageSize }, signal });
+  }
 }

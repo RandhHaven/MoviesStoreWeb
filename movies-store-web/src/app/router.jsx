@@ -5,6 +5,7 @@ import { AdminRoute } from '@/features/auth/components/AdminRoute';
 import { ConsumerRoute } from '@/features/auth/components/ConsumerRoute';
 import { PrivateRoute } from '@/features/auth/components/PrivateRoute';
 import { PublicRoute } from '@/features/auth/components/PublicRoute';
+import { AdminLayout } from '@/layouts/AdminLayout';
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { FullScreenLayout } from '@/layouts/FullScreenLayout';
 import { MainLayout } from '@/layouts/MainLayout';
@@ -39,7 +40,16 @@ export const router = createBrowserRouter([
                 children: [
                   ...catalogRoutes,
                   { element: <ConsumerRoute />, children: [...consumptionRoutes, ...accountRoutes] },
-                  { element: <AdminRoute />, children: adminRoutes },
+                  {
+                    element: <AdminRoute />,
+                    children: [
+                      { path: '/admin', element: <Navigate to="/admin/users" replace /> },
+                      {
+                        element: <AdminLayout />,
+                        children: [{ errorElement: <RouteError />, children: adminRoutes }],
+                      },
+                    ],
+                  },
                 ],
               },
             ],

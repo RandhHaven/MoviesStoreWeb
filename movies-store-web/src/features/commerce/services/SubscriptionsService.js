@@ -9,6 +9,11 @@ export default class SubscriptionsService {
     return get(`${RESOURCE}/me`, { signal });
   }
 
+  // GET api/commerce/subscriptions (solo administradores) -> PaginatedList<SubscriptionDto>, con userName
+  static getSubscriptions({ search, planId, onlyCurrent, pageNumber = 1, pageSize = 10 } = {}, signal) {
+    return get(RESOURCE, { params: { search, planId, onlyCurrent, pageNumber, pageSize }, signal });
+  }
+
   // POST api/commerce/subscriptions -> SubscriptionDto. Cobra el primer período
   static createSubscription({ planId, paymentMethod, bank, dues }) {
     return post(RESOURCE, { planId, paymentMethod, bank, dues });

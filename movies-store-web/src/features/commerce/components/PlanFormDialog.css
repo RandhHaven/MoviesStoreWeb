@@ -1,0 +1,24 @@
+.plan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.plan-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 16px;
+}
+
+.plan-form-row .ui-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.plan-form-note {
+  margin: -6px 0 0;
+  color: var(--ms-text-muted);
+  font-size: 13px;
+}

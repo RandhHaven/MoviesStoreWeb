@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.7 (pasos W1 a W6 implementados; W7, propuesta) |
+| Versión | 1.8 (implementado: pasos W1 a W7) |
 | Fecha | 28/12/2026 |
 | API de referencia | MoviesStoreApi `2f880ab`, Fase 3 completa |
 | Base de la web | MoviesStoreWeb `20784c1` más la reestructuración por features del 28/12/2026 |
@@ -127,7 +127,7 @@ Los loaders se importan de forma normal, no con `React.lazy`: así los datos y e
 | Catálogo | `PrivateRoute` → `MainLayout` |
 | Mi lista, historial y cuenta | `PrivateRoute` → `MainLayout` → `ConsumerRoute` |
 | Perfiles y reproductor | `PrivateRoute` → `ConsumerRoute` → `FullScreenLayout`, sin barra superior |
-| Administración | `PrivateRoute` → `MainLayout` → `AdminRoute` |
+| Administración | `PrivateRoute` → `MainLayout` → `AdminRoute` → `AdminLayout` (pestañas). `/admin` lleva a `/admin/users` |
 | Planes | `MainLayout`, con o sin sesión |
 
 ## 3. Mapa de rutas
@@ -266,7 +266,7 @@ export const useToggleWatchlist = (contentId, initialInList) => {
 
 ## 6. Componentes compartidos y archivos modificados
 
-**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`, `Checkbox`, `ButtonLink` (enlace interno o externo), `Poster`, `Badge`.
+**Ya disponibles en `src/components`:** `Button`, `Input`, `Select`, `Textarea`, `FormField`, `Modal`, `Alert`, `Pagination`, `PageLoader`, `RouteError`, `EmptyState`, `ConfirmDialog`, `NavigationProgress`, `Checkbox`, `ButtonLink` (enlace interno o externo), `Poster`, `Badge`, `Table`, `PageSection`.
 
 **Componentes nuevos sin ruta**
 
@@ -280,8 +280,8 @@ export const useToggleWatchlist = (contentId, initialInList) => {
 | `features/ratings/components/` (**implementado**): `ReviewsSection`, `ReviewsList`, `RatingDialog`, `DeleteRatingDialog`, `RatingInput`, `RatingStars`, `RatingSummary` | Valorar y leer reseñas |
 | `features/profiles/components/` (**implementado**): `ProfileCard`, `AddProfileCard`, `ProfileAvatar`, `ProfileFormDialog`, `DeleteProfileDialog`, `ProfileMenu` | Selector, alta, edición y borrado de perfiles, y menú de la barra |
 | `features/commerce/components/` (**implementado**): `PlanCard`, `PaymentFields`, `QuoteSummary`, `UncertainPaymentAlert`, `SubscriptionCard`, `CancelSubscriptionDialog`, `SubscriptionNotice`, `PaymentsTable` | Planes, pago, suscripción propia, aviso de Inicio y pagos |
-| `features/commerce/components/PlanFormDialog` | Alta y edición de plan (W7) |
-| `layouts/AdminNav` | Pestañas de administración |
+| `features/commerce/components/` (**implementado**, W7): `PlansTable`, `PlanFormDialog`, `PlanStatusDialog`, `DeletePlanDialog`, `SubscriptionsTable`, `SubscriptionsFilters`, `SubscriptionBadge`, `PaymentsFilters` | Administración de planes, suscripciones y pagos. `PaymentsTable` se comparte con *Mis pagos* (`showAccount`) |
+| `layouts/AdminLayout`, `layouts/AdminNav` (**implementado**) | Pestañas de administración |
 
 **Archivos existentes que cambian**
 
@@ -350,7 +350,8 @@ La API responde los mensajes en inglés, así que se traducen en un solo lugar. 
 **Datos**
 
 - `GET banks` devuelve también los inactivos: se filtran por `active`.
-- `PUT plans/{id}` reemplaza todos los campos. El formulario debe reenviar `productCategoryId` tal como llegó, o se perdería la categoría del plan.
+- `PUT plans/{id}` reemplaza todos los campos. El formulario debe reenviar `productCategoryId` tal como llegó, o se perdería la categoría del plan. Activar y desactivar parte del plan recién consultado, para no deshacer el cambio de otro administrador.
+- La API ignora los filtros con valores que no existen, en lugar de responder 400. Un rango de fechas al revés sí lo rechaza: la web lo avisa sin consultarla.
 - `getUserFromToken` trata como vencida una sesión de más de 24 horas (`expires_in` = 86400 segundos).
 
 ## 9. Carencias de la API
@@ -360,12 +361,13 @@ Ninguna impide empezar. Se indica cómo se resuelve hoy en el front.
 | # | Carencia | Efecto y solución provisoria |
 |---|---|---|
 | 1 | El catálogo no filtra por clasificación | Se filtra en el cliente: una página puede mostrar menos títulos que los pedidos y el total no coincide. **Conviene agregar `MaxAgeRating` a `GetContentWithPagination`** |
-| 2 | `PaymentDto` no trae el nombre de usuario | La lista de pagos muestra el id; al filtrar por cuenta se consulta `api/users/{id}` |
+| 2 | `PaymentDto` no trae el nombre de usuario | La lista de pagos muestra el id abreviado, que filtra por esa cuenta; al filtrar se consulta `api/users/{id}` para mostrar el correo |
 | 3 | No hay endpoint de categorías de producto | El formulario de planes no permite elegirla |
 | 4 | No informa qué cuotas admite cada medio | Se ofrecen 1, 3, 6 y 12, y la cotización avisa si no se permite |
 | 5 | No indica si un contenido está en *Mi lista* | Se carga la lista completa y se busca en ella |
 | 6 | El pago no recibe el total cotizado ni una clave de idempotencia | Si el precio o la promoción cambian entre la cotización y el pago, se cobra el valor nuevo. **Conviene que la API rechace un total distinto del mostrado y un cobro repetido** |
 | 7 | `playback` no trae el nombre de la serie | El reproductor muestra solo el título del episodio |
+| 8 | No hay endpoint para corregir un pago aprobado sin suscripción | La web lo resalta; se resuelve por fuera |
 
 ## 10. Plan de implementación
 
@@ -377,7 +379,7 @@ Ninguna impide empezar. Se indica cómo se resuelve hoy en el front.
 | W4 (**implementado**) | *Mi lista* e historial (P-07, P-08) | W3 |
 | W5 (**implementado**) | Planes, pago, suscripción y pagos (P-09 a P-12) | W1 |
 | W6 (**implementado**) | Reproductor (P-06) | W3, W5 |
-| W7 | Administración (P-13 a P-15) | W1 |
+| W7 (**implementado**) | Administración (P-13 a P-15) | W1 |
 
 Cada paso termina con `npm run build` sin errores y una prueba manual contra la API local. El proyecto no tiene tests automáticos. No se hace commit ni push.
 

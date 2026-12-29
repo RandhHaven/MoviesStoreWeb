@@ -1,20 +1,14 @@
 // src/features/commerce/components/SubscriptionCard.jsx
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { ButtonLink } from '@/components/ButtonLink';
 import { formatDate } from '@/utils/formatDate';
 import { formatMoney } from '@/utils/formatMoney';
 import { SUBSCRIPTION_STATE, periodText, planFeatures, subscriptionState } from '../utils/commerceRules';
+import { SubscriptionBadge } from './SubscriptionBadge';
 import './SubscriptionCard.css';
 
 const { CURRENT, CANCELED, EXPIRED } = SUBSCRIPTION_STATE;
-
-const BADGES = {
-  [CURRENT]: { variant: 'success', label: 'Vigente' },
-  [CANCELED]: { variant: 'accent', label: 'Renovación cancelada' },
-  [EXPIRED]: { variant: 'danger', label: 'Vencida' },
-};
 
 const DATE_TEXTS = {
   [CURRENT]: (start, end) => `Desde ${start} · Acceso hasta ${end}`,
@@ -26,13 +20,12 @@ const DATE_TEXTS = {
 export const SubscriptionCard = ({ subscription, onCancel }) => {
   const { plan, startDate, currentPeriodEnd } = subscription;
   const state = subscriptionState(subscription);
-  const { variant, label } = BADGES[state];
 
   return (
     <article className="subscription-card">
       <header className="subscription-card-header">
         <h2 className="subscription-card-plan">{plan.name}</h2>
-        <Badge variant={variant}>{label}</Badge>
+        <SubscriptionBadge subscription={subscription} />
       </header>
       <p className="subscription-card-text">
         {[`${formatMoney(plan.price, plan.currency)} ${periodText(plan)}`, ...planFeatures(plan)].join(' · ')}

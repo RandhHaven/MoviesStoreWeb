@@ -1,0 +1,31 @@
+.ui-page-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ui-page-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ui-page-section-header > div:first-child {
+  flex: 1 1 280px;
+}
+
+.ui-page-section-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ui-page-section-subtitle {
+  margin: 6px 0 0;
+  max-width: 720px;
+  color: var(--ms-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}

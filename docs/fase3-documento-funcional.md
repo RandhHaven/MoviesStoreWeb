@@ -2,14 +2,14 @@
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.0 (propuesta, sin implementar) |
+| Versión | 1.1 (implementado en la web) |
 | Fecha | 28/12/2026 |
 | Documento relacionado | [fase3-documento-tecnico.md](fase3-documento-tecnico.md) |
 | Reglas de la API | `MoviesStoreApi/docs/documento-tecnico-funcional.md`, sección 4 (códigos `CU` y `RN`) |
 
 ## 1. Objetivo
 
-Hoy la web permite registrarse, iniciar sesión y administrar cuentas. Con estos cambios pasa a ser un servicio de streaming por suscripción: el consumidor elige un perfil, explora el catálogo, se suscribe, mira, retoma y valora. El administrador gestiona los planes y consulta suscripciones y pagos.
+Antes de esta fase la web permitía registrarse, iniciar sesión y administrar cuentas. Con estos cambios pasa a ser un servicio de streaming por suscripción: el consumidor elige un perfil, explora el catálogo, se suscribe, mira, retoma y valora. El administrador gestiona los planes y consulta suscripciones y pagos.
 
 ## 2. Quién puede hacer qué
 
@@ -384,6 +384,7 @@ Perfiles (1 a 5), Activo.        [Cancelar] [Guardar]
 └──────────────────────────────────────────────────────────┘
 ```
 
+- Al entrar muestra solo las vigentes.
 - Es de consulta: la API no permite que el administrador modifique una suscripción.
 
 ### P-15. Administración de pagos
@@ -399,7 +400,7 @@ Perfiles (1 a 5), Activo.        [Cancelar] [Guardar]
 └──────────────────────────────────────────────────────────┘
 ```
 
-- El filtro por cuenta se aplica desde Ver pagos, en Suscripciones.
+- El filtro por cuenta se aplica desde Ver pagos, en Suscripciones, o al pulsar la cuenta de un pago.
 - Un pago aprobado sin suscripción se resalta: puede requerir revisión manual (RN-18).
 
 ## 6. Comportamiento común

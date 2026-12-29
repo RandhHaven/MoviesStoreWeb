@@ -16,7 +16,7 @@ export const MainNav = () => {
     isAuthenticated && { to: '/catalog', label: 'Catálogo' },
     profile && { to: '/my-list', label: 'Mi lista' },
     !isAdmin && { to: '/plans', label: 'Planes' },
-    isAdmin && { to: '/admin/users', label: 'Administración' },
+    isAdmin && { to: '/admin', label: 'Administración' },
   ].filter(Boolean);
 
   return (
